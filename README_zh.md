@@ -92,7 +92,7 @@ XYSky 和相关项目都是独立社区项目，不是 thatgamecompany 或《Sky
 
 ## 许可证
 
-[GNU General Public License v3.0](LICENSE)
+[GNU Affero General Public License v3.0](LICENSE)
 
 ---
 
