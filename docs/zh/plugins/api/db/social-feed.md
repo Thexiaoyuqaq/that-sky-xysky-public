@@ -20,6 +20,9 @@
 | `getLikedFeedIds` | `userId, feedIds` | 数组 | 返回已点赞的动态 ID |
 | `deleteFeedLike` | `socialFeedId, userId` | 无 | 删除点赞 |
 | `insertFeedLike` | `socialFeedId, userId, createdAt` | 无 | 写入点赞 |
+| `insertFeedHide` | `socialFeedId, userId, createdAt?` | 无 | 写入隐藏记录 |
+| `insertFeedReport` | `socialFeedId, userId, authorId?, createdAt?` | 无 | 写入举报记录 |
+| `insertSuperLike` | `userId, socialFeedId, broadcastId, eventId, createdAt?` | 无 | 写入超级喜欢记录 |
 | `incrementFeedLikeCount` | `socialFeedId, delta = 1` | 无 | 点赞数增减 |
 | `updateFeedState` | `socialFeedId, state` | 无 | 更新动态状态 |
 | `retirePreviousComments` | `parentId, userId, keepSocialFeedId?` | 无 | 让旧评论失效，只保留指定评论 |
@@ -48,3 +51,18 @@
 | `mergeFeedExtraData` | `socialFeedId, patch` | 无 | 合并动态的额外数据 |
 | `markPenpalRead` | `penpalId, viewerId` | 无 | 标记笔友动态已读 |
 | `deletePenpalFeed` | `penpalId, viewerId` | 无 | 删除笔友动态 |
+| `insertPenpalReport` | `penpalId, userId, createdAt?` | 无 | 记录笔友动态举报 |
+| `getPenpalFeeds` | `userId, friendIds, now` | 数组 | 收件箱：发给 `userId` 的笔友动态，`friendIds` 非空时只取这些发送者，按时间倒序 |
+| `getPenpalsByAuthor` | `userId, authorId, now` | 数组 | 指定作者发给 `userId`（或未指定收件人）的笔友动态 |
+| `hasReceivedPenpal` | `viewerId, friendId, now` | `boolean` | `friendId` 是否有未删除、未过期的笔友动态发给 `viewerId` |
+| `getPenpalFeedBySenderReceiver` | `senderId, receiverId, now` | 行或 `null` | 按方向查笔友动态：先查 `sender → receiver`，没有再查反向 |
+| `getPenpalFeedBySender` | `senderId, receiverId, now` | 行或 `null` | 只查 `sender → receiver` 这一个方向的笔友动态 |
+| `getChildFeeds` | `parentId, now, limit = 100` | 数组 | 返回某条动态的子内容（子 feed） |
+
+笔友查询兼容带横线和不带横线两种 UUID 写法（`user_id` 带 `:hash` 后缀也能匹配）。
+
+## 笔友行为约定
+
+- `pool_type = "SocialFeedPenpal"` 的动态存在 `social_feeds` 表，收件人写在 `posted_to` 列（同时冗余在 `extra_data.posted_to`）。
+- `get_penpals` 返回收件箱（别人发给我的），`get_penpal_by_sender_receiver` 严格按请求的 `sender_id → receiver_id` 方向返回，无反向兜底。
+- `get_penpal_status` 的 `received_from_others` 基于 `hasReceivedPenpal`：全部删除或过期后自动恢复为 `false`。

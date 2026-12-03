@@ -31,3 +31,4 @@ Quest instances, progress and completion records. Access with `api.db.questRepos
 | `failDailyQuestsBeforeDay` | `userId, dayStartEpoch` | Nothing | Fail daily quests from before the day |
 | `failOtherQuestInstances` | `userId, questName, keepQuestId` | Nothing | Keep one instance, fail the rest |
 | `failDailiesNotInLineup` | `userId, lineupNames` | Nothing | Fail daily quests not in today's lineup |
+| `expireActiveQuests` | `userId, nowSec?` | Nothing | Fail every active quest with an expiry for the player |

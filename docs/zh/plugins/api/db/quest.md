@@ -31,3 +31,4 @@
 | `failDailyQuestsBeforeDay` | `userId, dayStartEpoch` | 无 | 把当天之前的每日任务标记失败 |
 | `failOtherQuestInstances` | `userId, questName, keepQuestId` | 无 | 同名任务只保留指定实例，其余失败 |
 | `failDailiesNotInLineup` | `userId, lineupNames` | 无 | 把不在当日阵容里的每日任务标记失败 |
+| `expireActiveQuests` | `userId, nowSec?` | 无 | 把玩家的所有有效期限任务标记为失败 |

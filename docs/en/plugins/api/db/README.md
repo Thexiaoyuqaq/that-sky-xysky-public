@@ -91,14 +91,14 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `chatRepository` | Chat messages and violations | 3 | [chat.md](chat.md) |
 | `messageRepository` | In-game mail | 18 | [message.md](message.md) |
 | `penpalRepository` | Pen pals | 23 | [penpal.md](penpal.md) |
-| `socialFeedRepository` | Social feed, likes, comments | 40 | [social-feed.md](social-feed.md) |
+| `socialFeedRepository` | Social feed, likes, comments, pen pal posts | 50 | [social-feed.md](social-feed.md) |
 | `serendipityRepository` | Serendipity | 2 | [serendipity.md](serendipity.md) |
 
 ### Quests and events
 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
-| `questRepository` | Quests | 23 | [quest.md](quest.md) |
+| `questRepository` | Quests and completions | 24 | [quest.md](quest.md) |
 | `seasonRepository` | Season progress | 1 | [season.md](season.md) |
 | `voteRepository` | Voting | 9 | [vote.md](vote.md) |
 
@@ -106,7 +106,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
-| `recordingRepository` | Recordings | 5 | [recording.md](recording.md) |
+| `recordingRepository` | Recordings | 6 | [recording.md](recording.md) |
 | `translationCacheRepository` | Translation cache | 3 | [translation-cache.md](translation-cache.md) |
 
 ### Safety and reports
@@ -114,4 +114,4 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
 | `infractionRepository` | Infractions | 9 | [infraction.md](infraction.md) |
-| `reportRepository` | Reports | 6 | [report.md](report.md) |
+| `reportRepository` | Reports | 7 | [report.md](report.md) |

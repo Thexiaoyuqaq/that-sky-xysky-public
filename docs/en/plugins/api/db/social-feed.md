@@ -20,6 +20,9 @@ Social feed posts, likes, comments, hides, reports and super likes. Access with 
 | `getLikedFeedIds` | `userId, feedIds` | Array | Which of the posts the user liked |
 | `deleteFeedLike` | `socialFeedId, userId` | Nothing | Remove a like |
 | `insertFeedLike` | `socialFeedId, userId, createdAt` | Nothing | Insert a like |
+| `insertFeedHide` | `socialFeedId, userId, createdAt?` | Nothing | Insert a hide |
+| `insertFeedReport` | `socialFeedId, userId, authorId?, createdAt?` | Nothing | Insert a report |
+| `insertSuperLike` | `userId, socialFeedId, broadcastId, eventId, createdAt?` | Nothing | Insert a super like |
 | `incrementFeedLikeCount` | `socialFeedId, delta = 1` | Nothing | Adjust the like count |
 | `updateFeedState` | `socialFeedId, state` | Nothing | Update post state |
 | `retirePreviousComments` | `parentId, userId, keepSocialFeedId?` | Nothing | Retire old comments, keeping one |
@@ -48,3 +51,18 @@ Social feed posts, likes, comments, hides, reports and super likes. Access with 
 | `mergeFeedExtraData` | `socialFeedId, patch` | Nothing | Merge extra data into a post |
 | `markPenpalRead` | `penpalId, viewerId` | Nothing | Mark a pen pal post read |
 | `deletePenpalFeed` | `penpalId, viewerId` | Nothing | Delete a pen pal post |
+| `insertPenpalReport` | `penpalId, userId, createdAt?` | Nothing | Record a pen pal post report |
+| `getPenpalFeeds` | `userId, friendIds, now` | Array | Inbox: pen pal posts addressed to `userId`, limited to `friendIds` senders when non-empty, newest first |
+| `getPenpalsByAuthor` | `userId, authorId, now` | Array | Pen pal posts by one author addressed to `userId` (or unaddressed) |
+| `hasReceivedPenpal` | `viewerId, friendId, now` | `boolean` | Whether `friendId` has any live (not deleted/expired) pen pal post to `viewerId` |
+| `getPenpalFeedBySenderReceiver` | `senderId, receiverId, now` | Row or `null` | Directional lookup: `sender → receiver` first, then the reverse direction |
+| `getPenpalFeedBySender` | `senderId, receiverId, now` | Row or `null` | Only the `sender → receiver` direction |
+| `getChildFeeds` | `parentId, now, limit = 100` | Array | Child feeds of a post |
+
+Pen pal lookups accept dashed and unhyphenated UUID spellings (`user_id` values with a `:hash` suffix also match).
+
+## Pen pal behaviour
+
+- Pen pal posts (`pool_type = "SocialFeedPenpal"`) live in `social_feeds`; the recipient is stored in the `posted_to` column (mirrored in `extra_data.posted_to`).
+- `get_penpals` returns the inbox (messages addressed to the viewer); `get_penpal_by_sender_receiver` strictly follows the requested `sender_id → receiver_id` direction with no reverse fallback.
+- `get_penpal_status`'s `received_from_others` is backed by `hasReceivedPenpal` and returns to `false` once every message is deleted or expired.

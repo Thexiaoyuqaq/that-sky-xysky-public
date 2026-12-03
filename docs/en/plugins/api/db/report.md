@@ -14,3 +14,4 @@ Reports. Access with `api.db.reportRepository`.
 | `listPlayerReports` | `filters = {}, pagination = {}` | Array | Player reports |
 | `countPlayerReports` | `filters = {}` | Number | Player report count |
 | `getPlayerReportStats` | — | Row | Player report stats |
+| `createPlayerReport` | `{ reporterUserId, offenderId, reportType?, message?, socialFeedId?, chatMsg?, createdAt? }` | Nothing | Insert a player report |

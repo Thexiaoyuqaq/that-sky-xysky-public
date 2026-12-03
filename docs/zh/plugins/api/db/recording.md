@@ -13,3 +13,4 @@
 | `getRecordingWithDetails` | `recordingId` | 行或 `null` | 返回带详情的录制 |
 | `updateRecordingSeekTable` | `recordingId, seekTable` | 无 | 更新跳转表 |
 | `updateRecordingChatMetadata` | `recordingId, startedAtMs, lastChet, signatures` | 无 | 更新聊天元数据 |
+| `createRecordingFull` | `recordingId, userId, levelId, poolType, link, seekTable, startedAtMs?` | 无 | 创建带关卡/链接/跳转表的完整录制 |

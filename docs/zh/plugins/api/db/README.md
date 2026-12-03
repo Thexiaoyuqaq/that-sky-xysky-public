@@ -91,14 +91,14 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `chatRepository` | 聊天记录、聊天违规 | 3 | [chat.md](chat.md) |
 | `messageRepository` | 站内消息 | 18 | [message.md](message.md) |
 | `penpalRepository` | 笔友 | 23 | [penpal.md](penpal.md) |
-| `socialFeedRepository` | 社交动态、点赞、评论 | 40 | [social-feed.md](social-feed.md) |
+| `socialFeedRepository` | 社交动态、点赞、评论、笔友动态 | 50 | [social-feed.md](social-feed.md) |
 | `serendipityRepository` | 奇遇 | 2 | [serendipity.md](serendipity.md) |
 
 ### 任务与活动
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `questRepository` | 任务 | 23 | [quest.md](quest.md) |
+| `questRepository` | 任务与完成记录 | 24 | [quest.md](quest.md) |
 | `seasonRepository` | 季节进度 | 1 | [season.md](season.md) |
 | `voteRepository` | 投票 | 9 | [vote.md](vote.md) |
 
@@ -106,7 +106,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `recordingRepository` | 录制 | 5 | [recording.md](recording.md) |
+| `recordingRepository` | 录制 | 6 | [recording.md](recording.md) |
 | `translationCacheRepository` | 翻译缓存 | 3 | [translation-cache.md](translation-cache.md) |
 
 ### 安全与违规
@@ -114,4 +114,4 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
 | `infractionRepository` | 违规记录 | 9 | [infraction.md](infraction.md) |
-| `reportRepository` | 举报 | 6 | [report.md](report.md) |
+| `reportRepository` | 举报 | 7 | [report.md](report.md) |

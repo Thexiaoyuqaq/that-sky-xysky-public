@@ -14,3 +14,4 @@
 | `listPlayerReports` | `filters = {}, pagination = {}` | 数组 | 返回玩家举报列表 |
 | `countPlayerReports` | `filters = {}` | 数字 | 返回玩家举报数量 |
 | `getPlayerReportStats` | — | 行 | 返回玩家举报统计 |
+| `createPlayerReport` | `{ reporterUserId, offenderId, reportType?, message?, socialFeedId?, chatMsg?, createdAt? }` | 无 | 写入玩家举报 |
