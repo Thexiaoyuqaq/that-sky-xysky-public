@@ -52,11 +52,12 @@
 | `markPenpalRead` | `penpalId, viewerId` | 无 | 标记笔友动态已读 |
 | `deletePenpalFeed` | `penpalId, viewerId` | 无 | 删除笔友动态 |
 | `insertPenpalReport` | `penpalId, userId, createdAt?` | 无 | 记录笔友动态举报 |
-| `getPenpalFeeds` | `userId, friendIds, now` | 数组 | 收件箱：发给 `userId` 的笔友动态，`friendIds` 非空时只取这些发送者，按时间倒序 |
+| `getPenpalFeeds` | `userId, friendIds, now` | 数组 | 收件箱：发给 `userId` 的笔友动态，`friendIds` 非空时只取这些发送者；同一发送者只返回最新一条，按时间倒序 |
 | `getPenpalsByAuthor` | `userId, authorId, now` | 数组 | 指定作者发给 `userId`（或未指定收件人）的笔友动态 |
-| `hasReceivedPenpal` | `viewerId, friendId, now` | `boolean` | `friendId` 是否有未删除、未过期的笔友动态发给 `viewerId` |
+| `hasReceivedPenpal` | `viewerId, friendId, now` | `boolean` | `friendId` 的收件箱里是否有未删除、未过期的笔友动态（不限制发送者） |
 | `getPenpalFeedBySenderReceiver` | `senderId, receiverId, now` | 行或 `null` | 按方向查笔友动态：先查 `sender → receiver`，没有再查反向 |
 | `getPenpalFeedBySender` | `senderId, receiverId, now` | 行或 `null` | 只查 `sender → receiver` 这一个方向的笔友动态 |
+| `retirePreviousPenpals` | `userId, receiverId` | 数字 | 把该发送者发给该收件人的旧笔友留言置为 `deleted`，返回影响行数 |
 | `getChildFeeds` | `parentId, now, limit = 100` | 数组 | 返回某条动态的子内容（子 feed） |
 
 笔友查询兼容带横线和不带横线两种 UUID 写法（`user_id` 带 `:hash` 后缀也能匹配）。
@@ -64,5 +65,6 @@
 ## 笔友行为约定
 
 - `pool_type = "SocialFeedPenpal"` 的动态存在 `social_feeds` 表，收件人写在 `posted_to` 列（同时冗余在 `extra_data.posted_to`）。
-- `get_penpals` 返回收件箱（别人发给我的），`get_penpal_by_sender_receiver` 严格按请求的 `sender_id → receiver_id` 方向返回，无反向兜底。
-- `get_penpal_status` 的 `received_from_others` 基于 `hasReceivedPenpal`：全部删除或过期后自动恢复为 `false`。
+- `get_penpals` 返回收件箱（别人发给我的），同一发送者只返回最新一条；`get_penpal_by_sender_receiver` 严格按请求的 `sender_id → receiver_id` 方向返回，无反向兜底。
+- `get_penpal_status` 的 `received_from_others` 表示 **`friend_id` 的收件箱里是否存在任何留言**（`posted_to = friend_id`，不限制发送者），全部删除或过期后恢复为 `false`。
+- create 收到 `SocialFeedPenpal` 时，同一发送者给同一收件人只保留最新一条，旧行置为 `deleted`。

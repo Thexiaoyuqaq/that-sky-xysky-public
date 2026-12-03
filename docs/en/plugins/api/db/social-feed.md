@@ -52,11 +52,12 @@ Social feed posts, likes, comments, hides, reports and super likes. Access with 
 | `markPenpalRead` | `penpalId, viewerId` | Nothing | Mark a pen pal post read |
 | `deletePenpalFeed` | `penpalId, viewerId` | Nothing | Delete a pen pal post |
 | `insertPenpalReport` | `penpalId, userId, createdAt?` | Nothing | Record a pen pal post report |
-| `getPenpalFeeds` | `userId, friendIds, now` | Array | Inbox: pen pal posts addressed to `userId`, limited to `friendIds` senders when non-empty, newest first |
+| `getPenpalFeeds` | `userId, friendIds, now` | Array | Inbox: pen pal posts addressed to `userId`, limited to `friendIds` senders when non-empty; only the newest post per sender, newest first |
 | `getPenpalsByAuthor` | `userId, authorId, now` | Array | Pen pal posts by one author addressed to `userId` (or unaddressed) |
-| `hasReceivedPenpal` | `viewerId, friendId, now` | `boolean` | Whether `friendId` has any live (not deleted/expired) pen pal post to `viewerId` |
+| `hasReceivedPenpal` | `viewerId, friendId, now` | `boolean` | Whether `friendId`'s inbox has any live (not deleted/expired) pen pal post, from any sender |
 | `getPenpalFeedBySenderReceiver` | `senderId, receiverId, now` | Row or `null` | Directional lookup: `sender → receiver` first, then the reverse direction |
 | `getPenpalFeedBySender` | `senderId, receiverId, now` | Row or `null` | Only the `sender → receiver` direction |
+| `retirePreviousPenpals` | `userId, receiverId` | Number | Mark the sender's older pen pal posts to this recipient as `deleted`; returns affected rows |
 | `getChildFeeds` | `parentId, now, limit = 100` | Array | Child feeds of a post |
 
 Pen pal lookups accept dashed and unhyphenated UUID spellings (`user_id` values with a `:hash` suffix also match).
@@ -64,5 +65,6 @@ Pen pal lookups accept dashed and unhyphenated UUID spellings (`user_id` values 
 ## Pen pal behaviour
 
 - Pen pal posts (`pool_type = "SocialFeedPenpal"`) live in `social_feeds`; the recipient is stored in the `posted_to` column (mirrored in `extra_data.posted_to`).
-- `get_penpals` returns the inbox (messages addressed to the viewer); `get_penpal_by_sender_receiver` strictly follows the requested `sender_id → receiver_id` direction with no reverse fallback.
-- `get_penpal_status`'s `received_from_others` is backed by `hasReceivedPenpal` and returns to `false` once every message is deleted or expired.
+- `get_penpals` returns the inbox (messages addressed to the viewer), with only the newest message per sender; `get_penpal_by_sender_receiver` strictly follows the requested `sender_id → receiver_id` direction with no reverse fallback.
+- `get_penpal_status`'s `received_from_others` means **whether `friend_id`'s inbox contains any message at all** (`posted_to = friend_id`, any sender); it returns to `false` once every message is deleted or expired.
+- When `create` receives `SocialFeedPenpal`, only the newest message per sender → recipient pair is kept; older rows are marked `deleted`.

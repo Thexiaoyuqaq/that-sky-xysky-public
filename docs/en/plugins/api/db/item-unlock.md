@@ -17,6 +17,7 @@ Item unlocks. Access with `api.db.itemUnlockRepository`.
 | `getItemUnlockIds` | `userId` | Array | Unlocked IDs |
 | `getItemUnlock` | `userId, unlockId` | Row or `null` | One unlock row |
 | `updateItemUnlockDyes` | `userId, unlockId, dyes` | Nothing | Update dye data |
+| `updateItemUnlockDyeSlotCount` | `userId, unlockId, dyeSlotCount` | Nothing | Update the item's dye slot count (default 2, upgradeable to 3/4) |
 | `ackItemUnlock` | `userId, unlockId` | Nothing | Mark as acknowledged |
 | `deleteItemUnlock` | `userId, unlockId` | Nothing | Delete the unlock |
 | `updateItemUnlockFields` | `userId, unlockId, updates` | Nothing | Update the given fields |

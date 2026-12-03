@@ -2,7 +2,7 @@
 
 [Plugins](../../README.md) › [API](../README.md) › Database repositories
 
-`api.db` is the repository collection: 37 repositories and 364 public methods. Every repository is a singleton, and every method is `async` and returns a Promise.
+`api.db` is the repository collection: 38 repositories and 368 public methods. Every repository is a singleton, and every method is `async` and returns a Promise.
 
 ## Conventions
 
@@ -24,6 +24,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | I want to... | Use |
 | --- | --- |
 | Read a profile or change a username | `userRepository` |
+| Read or write third-party account bindings | `userBindRepository` |
 | Add candles or deduct hearts | `currencyRepository` |
 | List friends, add a friend, set a nickname | `friendshipRepository` |
 | List followed users | `followerRepository` |
@@ -49,6 +50,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
 | `userRepository` | Profiles, login info, client version | 13 | [user.md](user.md) |
+| `userBindRepository` | Third-party account bindings (Steam / Huawei) | 4 | [user-bind.md](user-bind.md) |
 | `authRepository` | Auth info, login infractions | 3 | [auth.md](auth.md) |
 | `sessionRepository` | Login sessions | 5 | [session.md](session.md) |
 | `deviceRepository` | Device records | 3 | [device.md](device.md) |
@@ -63,7 +65,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `playerVarRepository` | Player variables | 3 | [player-var.md](player-var.md) |
 | `achievementRepository` | Achievement stats | 3 | [achievement.md](achievement.md) |
 | `collectibleRepository` | Collectibles | 13 | [collectible.md](collectible.md) |
-| `itemUnlockRepository` | Item unlocks | 20 | [item-unlock.md](item-unlock.md) |
+| `itemUnlockRepository` | Item unlocks | 21 | [item-unlock.md](item-unlock.md) |
 | `worldUnlockRepository` | World unlocks | 9 | [world-unlock.md](world-unlock.md) |
 | `wingBuffRepository` | Wing buffs | 13 | [wing-buff.md](wing-buff.md) |
 | `pickupStateRepository` | Pickup state | 5 | [pickup-state.md](pickup-state.md) |
@@ -91,7 +93,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `chatRepository` | Chat messages and violations | 3 | [chat.md](chat.md) |
 | `messageRepository` | In-game mail | 18 | [message.md](message.md) |
 | `penpalRepository` | Pen pals | 23 | [penpal.md](penpal.md) |
-| `socialFeedRepository` | Social feed, likes, comments, pen pal posts | 50 | [social-feed.md](social-feed.md) |
+| `socialFeedRepository` | Social feed, likes, comments, pen pal posts | 51 | [social-feed.md](social-feed.md) |
 | `serendipityRepository` | Serendipity | 2 | [serendipity.md](serendipity.md) |
 
 ### Quests and events

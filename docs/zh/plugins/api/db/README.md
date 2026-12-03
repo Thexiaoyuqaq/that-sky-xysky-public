@@ -2,7 +2,7 @@
 
 [插件文档](../../README.md) › [API](../README.md) › 数据库仓库
 
-`api.db` 是 Repository 集合，共 37 个仓库、364 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
+`api.db` 是 Repository 集合，共 38 个仓库、368 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
 
 ## 约定
 
@@ -24,6 +24,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | 想做什么 | 用哪个仓库 |
 | --- | --- |
 | 读用户资料、改用户名 | `userRepository` |
+| 读写第三方账号绑定 | `userBindRepository` |
 | 加蜡烛、扣爱心 | `currencyRepository` |
 | 查好友、加好友、改好友备注 | `friendshipRepository` |
 | 查关注列表 | `followerRepository` |
@@ -49,6 +50,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
 | `userRepository` | 用户资料、登录信息、客户端版本 | 13 | [user.md](user.md) |
+| `userBindRepository` | 第三方账号绑定（Steam / Huawei） | 4 | [user-bind.md](user-bind.md) |
 | `authRepository` | 认证信息、登录处罚 | 3 | [auth.md](auth.md) |
 | `sessionRepository` | 登录会话 | 5 | [session.md](session.md) |
 | `deviceRepository` | 设备记录 | 3 | [device.md](device.md) |
@@ -63,7 +65,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `playerVarRepository` | 玩家变量 | 3 | [player-var.md](player-var.md) |
 | `achievementRepository` | 成就统计 | 3 | [achievement.md](achievement.md) |
 | `collectibleRepository` | 收集品 | 13 | [collectible.md](collectible.md) |
-| `itemUnlockRepository` | 物品解锁 | 20 | [item-unlock.md](item-unlock.md) |
+| `itemUnlockRepository` | 物品解锁 | 21 | [item-unlock.md](item-unlock.md) |
 | `worldUnlockRepository` | 世界解锁 | 9 | [world-unlock.md](world-unlock.md) |
 | `wingBuffRepository` | 光翼 Buff | 13 | [wing-buff.md](wing-buff.md) |
 | `pickupStateRepository` | 拾取状态 | 5 | [pickup-state.md](pickup-state.md) |
@@ -91,7 +93,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `chatRepository` | 聊天记录、聊天违规 | 3 | [chat.md](chat.md) |
 | `messageRepository` | 站内消息 | 18 | [message.md](message.md) |
 | `penpalRepository` | 笔友 | 23 | [penpal.md](penpal.md) |
-| `socialFeedRepository` | 社交动态、点赞、评论、笔友动态 | 50 | [social-feed.md](social-feed.md) |
+| `socialFeedRepository` | 社交动态、点赞、评论、笔友动态 | 51 | [social-feed.md](social-feed.md) |
 | `serendipityRepository` | 奇遇 | 2 | [serendipity.md](serendipity.md) |
 
 ### 任务与活动

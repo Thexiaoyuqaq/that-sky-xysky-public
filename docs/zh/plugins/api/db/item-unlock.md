@@ -17,6 +17,7 @@
 | `getItemUnlockIds` | `userId` | 数组 | 返回解锁 ID 列表 |
 | `getItemUnlock` | `userId, unlockId` | 行或 `null` | 返回单条解锁记录 |
 | `updateItemUnlockDyes` | `userId, unlockId, dyes` | 无 | 更新染色数据 |
+| `updateItemUnlockDyeSlotCount` | `userId, unlockId, dyeSlotCount` | 无 | 更新该物品的染色槽位数（默认 2，升到 3/4） |
 | `ackItemUnlock` | `userId, unlockId` | 无 | 标记已确认 |
 | `deleteItemUnlock` | `userId, unlockId` | 无 | 删除解锁 |
 | `updateItemUnlockFields` | `userId, unlockId, updates` | 无 | 更新指定字段 |
