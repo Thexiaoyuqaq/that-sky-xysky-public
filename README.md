@@ -92,7 +92,7 @@ XYSky and the related projects are independent community projects. They are not 
 
 ## License
 
-[GNU General Public License v3.0](LICENSE)
+[GNU Affero General Public License v3.0](LICENSE)
 
 ---
 
