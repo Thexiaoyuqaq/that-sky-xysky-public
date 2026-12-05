@@ -14,4 +14,4 @@ const raw = api.getRawConfig();
 api.reloadConfig();
 ```
 
-配置来自 `config/config.yml` 和 `config/cache.yml`，改完调用 `reloadConfig()` 才会生效。
+配置来自 `config/config.yml`、`config/cache.yml`、`config/module.yml` 和 `config/oauth.yml`。`config.yml` / `cache.yml` 改完调用 `reloadConfig()` 生效；`module.yml` / `oauth.yml` 在启动时读取，需要重启。

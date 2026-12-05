@@ -31,7 +31,7 @@ XYSky 本体只处理 HTTP 和 WebSocket。游戏里的实时联机、房间、�
 
 ## XYSky 这边怎么配
 
-`config/config.yml`：
+`config/module.yml`：
 
 ```yaml
 udp:
@@ -120,7 +120,7 @@ udp:
 
 | 配置 | 在哪 | 是什么 |
 | --- | --- | --- |
-| `udp.uri` | XYSky 的 `config.yml` | 有 QWD 时是 `/allocate` 的 HTTP 地址；没有 QWD 时是 UDP 地址 |
+| `udp.uri` | XYSky 的 `config/module.yml` | 有 QWD 时是 `/allocate` 的 HTTP 地址；没有 QWD 时是 UDP 地址 |
 | `qwd.url` | XYSKY UDP 的 `config.yml` | QWD 的 WebSocket 地址 |
 | `room.public_uri` | XYSKY UDP 的 `config.yml` | 节点对客户端开放的公网 UDP 地址 |
 

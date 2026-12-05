@@ -1,0 +1,23 @@
+# Huawei OAuth sign-in (read at startup; restart after editing).
+# Endpoints: GET /account/auth/oauth_signin?type=Huawei
+#            GET /account/auth/oauth_redirect?code=...
+#
+# Defaults are the official 0.35.6 values (client_id 105091411 and the official
+# callback). They belong to the same AGC client, so oauth_signin does not fail
+# with "redirect_uri not registered". The official callback lands on the official
+# server, so this web flow cannot complete on your own domain. To receive the
+# callback yourself, replace clientId / clientSecret / redirectUri together with
+# values from your own AppGallery Connect OAuth client.
+huawei:
+  enabled: false
+  clientId: "105091411"
+  clientSecret: ""
+  scope: "openid profile"
+  authorizeUrl: "https://oauth-login.cloud.huawei.com/oauth2/v3/authorize"
+  tokenUrl: "https://oauth-login.cloud.huawei.com/oauth2/v3/token"
+  # Official callback. Set this only together with a matching clientId/clientSecret.
+  # Leave empty to derive https://<request host>/account/auth/oauth_redirect.
+  redirectUri: "https://live.radiance.thatgamecompany.com/account/auth/oauth_redirect"
+  # Optional deep link appended to the result page: {user_id} / {player_id} / {alias}
+  returnUrl: ""
+  timeoutMs: 5000

@@ -6,7 +6,8 @@ README 里只放简介和快速开始，具体内容在这里。
 
 - [部署与启动](zh/getting-started.md)
 - [公网部署](zh/deployment.md)
-- [配置](zh/configuration.md)
+- [配置](zh/configuration/README.md)
+- [OAuth 登录](zh/oauth/README.md)
 - [静态内容](zh/content.md)
 - [UDP 服务器](zh/udp.md)
 - [插件](zh/plugins/README.md)
@@ -28,7 +29,8 @@ README 里只放简介和快速开始，具体内容在这里。
 
 - [Getting started](en/getting-started.md)
 - [Public deployment](en/deployment.md)
-- [Configuration](en/configuration.md)
+- [Configuration](en/configuration/README.md)
+- [OAuth sign-in](en/oauth/README.md)
 - [Static content](en/content.md)
 - [UDP servers](en/udp.md)
 - [Plugins](en/plugins/README.md)

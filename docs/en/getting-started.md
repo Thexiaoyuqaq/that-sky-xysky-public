@@ -20,7 +20,9 @@ that-sky-xysky-public/
 ├── xysky-linux-x64        # Linux
 ├── config/
 │   ├── config.yml
-│   └── cache.yml
+│   ├── cache.yml
+│   ├── module.yml         # udp / cdn / mqtt / moderation
+│   └── oauth.yml          # Huawei OAuth sign-in
 ├── data/
 │   ├── db/                # SQLite database, created on first start
 │   ├── server/            # Shops, quests, buffs, etc.
@@ -103,18 +105,18 @@ If you see that, the HTTP server is up and the database and static data loaded f
 | HTTPS | `0.0.0.0:25566` |
 | Player WebSocket | `ws://localhost:25565/account/ws` |
 | SQLite file | `data/db/sky.db` |
-| UDP | `udp.uri` in `config.yml` |
+| UDP | `udp.uri` in `config/module.yml` |
 
 ## Enabling HTTPS
 
 1. Put the certificate at `data/ssl/fullchain.pem` and the key at `data/ssl/privkey.key`. You can change these paths in the config.
 2. Set `server.type` to `https`. Use `"http,https"` to run both.
 
-The exact keys are in the server section of [Configuration](configuration.md). For a public deployment, a reverse proxy is usually the better choice; see [Public deployment](deployment.md).
+The exact keys are in the server section of [Configuration](configuration/README.md). For a public deployment, a reverse proxy is usually the better choice; see [Public deployment](deployment.md).
 
 ## Switching database or cache
 
-The defaults work as-is. For MySQL, PostgreSQL or Redis, see [Configuration](configuration.md).
+The defaults work as-is. For MySQL, PostgreSQL or Redis, see [Configuration](configuration/README.md).
 
 ## Troubleshooting
 

@@ -31,7 +31,7 @@ For small deployments this is enough, and the setup is simpler.
 
 ## Configuring XYSky
 
-In `config/config.yml`:
+In `config/module.yml`:
 
 ```yaml
 udp:
@@ -120,7 +120,7 @@ Behind NAT or on a cloud host, use the public IP, not the local bind address.
 
 | Setting | Where | What it is |
 | --- | --- | --- |
-| `udp.uri` | XYSky `config.yml` | With QWD: the `/allocate` HTTP URL. Without: a UDP address |
+| `udp.uri` | XYSky `config/module.yml` | With QWD: the `/allocate` HTTP URL. Without: a UDP address |
 | `qwd.url` | XYSKY UDP `config.yml` | The QWD WebSocket address |
 | `room.public_uri` | XYSKY UDP `config.yml` | The public UDP address of this node |
 

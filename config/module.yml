@@ -1,0 +1,45 @@
+# Module settings, split out of config.yml. Legacy sections still present in
+# config.yml are migrated here and removed from config.yml at startup
+# (backups: module.yml.bak / config.yml.bak). Read at startup; restart after editing.
+udp:
+  # uri accepts two forms:
+  # 1. Static assignment: "100.64.15.8:19132"
+  # 2. qwd assignment: ws(s)://xxx.cn
+  # xyskyudp: https://github.com/that-sky-project/that-sky-xysky-udp
+  # qwd: https://github.com/that-sky-project/that-sky-xysky-udp-room-authority
+  uri: "100.64.15.8:19132"
+  # Sent to clients when the allocator has no room capacity or is unreachable.
+  # Point this at a real game node; 127.0.0.1:201 only makes sense for a
+  # single-machine deployment.
+  fallback: "127.0.0.1:201"
+
+# Resource CDN API (cdnapi). POST /service/auth/api/v1/token asks it for a
+# per-player token and hands host/prefix/token to the client.
+# Empty host = resource sync disabled (client issues no CDN requests).
+# https://github.com/that-sky-project/that-sky-skycdn-api
+cdn:
+  request_token: false
+  host: "127.0.0.1:1234"
+  # Sent to the client as X-CDN-Prefix (usually empty).
+  prefix: ""
+  apiKey: ""
+  timeoutMs: 3000
+
+mqtt:
+  brokerUrl: ""
+  username: ""
+  password: ""
+
+# Content moderation (moderation-api). Chat bypasses the service when enabled=false.
+# https://github.com/Thexiaoyuqaq/xysky-moderation-api
+contentModeration:
+  enabled: false
+  # Standalone moderation service (see moderation-api/README.md).
+  apiUrl: "http://127.0.0.1:8787"
+  # Optional bearer token; must match auth.token in moderation-api/config/config.yml.
+  apiToken: ""
+  timeoutMs: 3000
+  # allow: chat keeps working if the API is down; block: fail closed.
+  onError: "allow"
+  cacheTtlSeconds: 60
+  logViolations: true

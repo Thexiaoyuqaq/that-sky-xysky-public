@@ -20,7 +20,9 @@ that-sky-xysky-public/
 ├── xysky-linux-x64        # Linux
 ├── config/
 │   ├── config.yml
-│   └── cache.yml
+│   ├── cache.yml
+│   ├── module.yml         # udp / cdn / mqtt / 内容审核
+│   └── oauth.yml          # 华为 OAuth 登录
 ├── data/
 │   ├── db/                # SQLite 数据库，第一次启动时生成
 │   ├── server/            # 商店、任务、Buff 等
@@ -103,18 +105,18 @@ curl http://localhost:25565/
 | HTTPS | `0.0.0.0:25566` |
 | 玩家 WebSocket | `ws://localhost:25565/account/ws` |
 | SQLite 文件 | `data/db/sky.db` |
-| UDP | `config.yml` 里的 `udp.uri` |
+| UDP | `config/module.yml` 里的 `udp.uri` |
 
 ## 开 HTTPS
 
 1. 把证书放到 `data/ssl/fullchain.pem`，私钥放到 `data/ssl/privkey.key`。路径可以在配置里改。
 2. 把 `server.type` 改成 `https`。想同时开 HTTP 和 HTTPS 就写 `"http,https"`。
 
-具体键见 [配置](configuration.md) 里的服务部分。公网部署建议交给反向代理，域名和 Nginx 配置见 [公网部署](deployment.md)。
+具体键见 [配置](configuration/README.md) 里的服务部分。公网部署建议交给反向代理，域名和 Nginx 配置见 [公网部署](deployment.md)。
 
 ## 换数据库或缓存
 
-默认不用动。要换 MySQL、PostgreSQL 或 Redis，见 [配置](configuration.md)。
+默认不用动。要换 MySQL、PostgreSQL 或 Redis，见 [配置](configuration/README.md)。
 
 ## 常见问题
 

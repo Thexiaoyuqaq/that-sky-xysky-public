@@ -14,4 +14,4 @@ const raw = api.getRawConfig();
 api.reloadConfig();
 ```
 
-Config comes from `config/config.yml` and `config/cache.yml`. Call `reloadConfig()` for changes to take effect.
+Config comes from `config/config.yml`, `config/cache.yml`, `config/module.yml` and `config/oauth.yml`. Call `reloadConfig()` after editing `config.yml` / `cache.yml`; `module.yml` / `oauth.yml` are read at startup and need a restart.

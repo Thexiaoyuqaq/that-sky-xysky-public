@@ -61,7 +61,8 @@ XYSky 是一个 Sky 的服务端实现，跑在 Node.js 上。账号、登录、
 | --- | --- |
 | [部署与启动](docs/zh/getting-started.md) | 环境要求、目录结构、第一次启动、排查 |
 | [公网部署](docs/zh/deployment.md) | 域名、WebSocket 派生、Nginx、客户端接入 |
-| [配置](docs/zh/configuration.md) | 服务、数据库、缓存、JWT、游戏参数、CDN、MQTT、审核 |
+| [配置](docs/zh/configuration/README.md) | 服务、数据库、缓存、JWT、游戏参数、日志、模块配置 |
+| [OAuth 登录](docs/zh/oauth/README.md) | 华为 OAuth、回调地址、登录与建号流程 |
 | [静态内容](docs/zh/content.md) | `data/` 下改什么、怎么改 |
 | [UDP 服务器](docs/zh/udp.md) | XYSKY UDP、QWD、ColorSky UDP 怎么配 |
 | [插件](docs/zh/plugins/README.md) | 插件索引、编写指南、API、事件和示例 |

@@ -61,7 +61,8 @@ Full steps, HTTPS, database switching and troubleshooting are in [Getting starte
 | --- | --- |
 | [Getting started](docs/en/getting-started.md) | Requirements, folder layout, first run, troubleshooting |
 | [Public deployment](docs/en/deployment.md) | Domains, WebSocket derivation, Nginx, client setup |
-| [Configuration](docs/en/configuration.md) | Server, database, cache, JWT, game settings, CDN, MQTT, moderation |
+| [Configuration](docs/en/configuration/README.md) | Server, database, cache, JWT, game settings, logging, modules |
+| [OAuth sign-in](docs/en/oauth/README.md) | Huawei OAuth, callback, login and account creation |
 | [Static content](docs/en/content.md) | What is under `data/` and how to edit it |
 | [UDP servers](docs/en/udp.md) | XYSKY UDP, QWD and ColorSky UDP setup |
 | [Plugins](docs/en/plugins/README.md) | Index, writing guide, API, events and examples |

@@ -3,13 +3,14 @@ logger:
   request_stack_error: true
 
   request:
+    # Request/response logging. include empty = all paths; exclude wins.
+    # Entries match exactly, or a trailing * matches a path prefix (/account/*).
     enabled: true
-    type: blacklist # blacklist or whitelist
-    blacklist:
+    include: []
+    exclude:
     - "/account/find_previous_or_empty"
-    whitelist:
-    - ""
-    log_non_ok: false
+    # Log non-200/201 responses separately; not affected by enabled above.
+    log_errors: false
 
 server:
   host: "0.0.0.0"
@@ -76,7 +77,8 @@ game:
     defaultLanguage: "zh"
 
   socialFeed:
-    socialFeedExpireDays: 30
+    # 有效期（正整数天）；推荐查询实时限制，启动或配置重载时按原始创建时间校正历史 expire_at。
+    socialFeedExpireDays: 14
     uri: "serveruri.cn"
     curatedFeeds:
       defaultFillPriority: [ "friends", "followed", "public", "local" ]
@@ -115,40 +117,4 @@ game:
       - "followed"
       - "friend"
 
-udp:
-  # Static "host:port" or an allocator URL ending in /allocate.
-  uri: "100.64.15.8:19132"
-  # Sent to clients when the allocator has no room capacity or is unreachable.
-  # Point this at a real game node; 127.0.0.1:201 only makes sense for a
-  # single-machine deployment.
-  fallback: "127.0.0.1:201"
-
-# Resource CDN API (cdnapi). POST /service/auth/api/v1/token asks it for a
-# per-player token and hands host/prefix/token to the client.
-# Empty apiUrl = resource sync disabled (client issues no CDN requests); a
-# request failure degrades to the same state instead of failing login.
-cdn:
-  request_token: false
-  host: "127.0.0.1:1234"
-  # Sent to the client as X-CDN-Prefix (usually empty).
-  prefix: ""
-  apiKey: ""
-  timeoutMs: 3000
-
-mqtt:
-  brokerUrl: ""
-  username: ""
-  password: ""
 cache: {}
-
-contentModeration:
-  enabled: true
-  # Standalone moderation service (see moderation-api/README.md).
-  apiUrl: "http://127.0.0.1:8787"
-  # Optional bearer token; must match auth.token in moderation-api/config/config.yml.
-  apiToken: ""
-  timeoutMs: 3000
-  # allow: chat keeps working if the API is down; block: fail closed.
-  onError: "allow"
-  cacheTtlSeconds: 60
-  logViolations: true
