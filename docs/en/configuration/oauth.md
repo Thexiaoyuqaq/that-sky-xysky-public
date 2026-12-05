@@ -2,7 +2,7 @@
 
 [Configuration](README.md) › oauth.yml
 
-Huawei OAuth settings live in `config/oauth.yml` and are read at startup.
+Huawei OAuth settings live in `config/oauth.yml` and are read at startup and on [configuration reload](../plugins/api/config.md#reloading).
 
 ```yaml
 huawei:

@@ -60,9 +60,11 @@ The client normally calls login first, gets `not_found`, then calls create. That
 
 ## Setup
 
+Apply changes to `oauth.yml` by restarting the server or [reloading configuration](../plugins/api/config.md#reloading) from a plugin.
+
 With the official defaults, only make signin work:
 
-1. Set `enabled` to `true` and restart the server.
+1. Set `enabled` to `true` and apply the configuration.
 2. Open `https://your-domain/account/auth/oauth_signin?type=Huawei` in a browser; it should redirect to the Huawei login page without error 1101.
 3. After authorizing, the browser returns to the official server; your server never receives the callback. The actual login still goes through the client's `external_credentials` to login/create.
 
@@ -70,7 +72,7 @@ To receive the callback on your own server:
 
 1. Create an OAuth client in AppGallery Connect and get its `clientId` / `clientSecret`.
 2. Register `https://your-domain/account/auth/oauth_redirect` as the callback, matching `config/oauth.yml`.
-3. Replace all three of `clientId` / `clientSecret` / `redirectUri`, then restart.
+3. Replace all three of `clientId` / `clientSecret` / `redirectUri` and apply the configuration.
 4. After authorizing, check the server log to confirm `oauth_redirect` reached the binding lookup.
 
 ## Troubleshooting

@@ -2,7 +2,7 @@
 
 [配置](README.md) › oauth.yml
 
-华为 OAuth 的配置在 `config/oauth.yml`，服务启动时读取。
+华为 OAuth 的配置在 `config/oauth.yml`，启动时或调用[配置重载](../plugins/api/config.md#重新加载)时读取。
 
 ```yaml
 huawei:

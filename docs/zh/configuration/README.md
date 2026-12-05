@@ -11,9 +11,14 @@
 | `config/module.yml` | `udp`、`cdn`、`mqtt`、`contentModeration` | [module.yml](module.md) |
 | `config/oauth.yml` | 第三方 OAuth 登录 | [oauth.yml](oauth.md) |
 
-改完重启生效。如果 `config/module.yml` 或 `config/oauth.yml` 不存在，启动时会按默认值生成。
+## 修改后如何生效
 
-> 旧版本的 `udp`、`cdn`、`mqtt`、`contentModeration` 写在 `config.yml` 里。新版本启动时会把这些段自动迁移到 `config/module.yml`，然后从 `config.yml` 删除（写入前分别生成 `module.yml.bak` / `config.yml.bak`）；之后以 `module.yml` 为准。
+- **按请求读取的设置**，例如 OAuth、CDN 和 UDP 地址：保存 YAML 后，可由插件[重载配置](../plugins/api/config.md#重新加载)，也可以重启服务。仅保存文件不会自动生效。
+- **启动时初始化的资源**，例如监听器、数据库连接和 Redis：改完需要重启。重载会重新读取配置，但不会重建这些资源。
+
+## 从旧版本升级
+
+启动时会把旧 `config.yml` 中的 `udp`、`cdn`、`mqtt`、`contentModeration` 补到 `config/module.yml`。已有的 `module.yml` 键优先，只回填缺失的键。改写现有文件前会备份；确认迁移结果已落盘后，才从 `config.yml` 移除旧段。`module.yml` 和 `oauth.yml` 的默认文件也只在启动时生成。
 
 ## 上线前检查
 

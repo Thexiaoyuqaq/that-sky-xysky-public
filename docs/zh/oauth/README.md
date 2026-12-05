@@ -60,9 +60,11 @@ huawei:
 
 ## 上线步骤
 
+应用 `oauth.yml` 的改动时，可以重启服务，也可以通过插件[重载配置](../plugins/api/config.md#重新加载)。
+
 只用官方默认值，让 signin 正常跳转：
 
-1. 把 `enabled` 改成 `true`，重启服务。
+1. 把 `enabled` 改成 `true`，应用配置。
 2. 浏览器打开 `https://你的域名/account/auth/oauth_signin?type=Huawei`，应该跳到华为登录页，不再报 1101。
 3. 授权完成后会回到官方服务器，私服不会收到回调；实际登录仍由客户端带 `external_credentials` 调 login/create。
 
@@ -70,7 +72,7 @@ huawei:
 
 1. 在 AppGallery Connect 创建 OAuth 客户端，拿到 `clientId` 和 `clientSecret`。
 2. 回调登记 `https://你的域名/account/auth/oauth_redirect`，和 `config/oauth.yml` 保持一致。
-3. 同时替换 `clientId` / `clientSecret` / `redirectUri` 三项，重启服务。
+3. 同时替换 `clientId` / `clientSecret` / `redirectUri` 三项，应用配置。
 4. 授权完成后看服务端日志，确认 `oauth_redirect` 走到了绑定查询。
 
 ## 排查

@@ -11,9 +11,14 @@ The server reads four config files at startup:
 | `config/module.yml` | `udp`, `cdn`, `mqtt`, `contentModeration` | [module.yml](module.md) |
 | `config/oauth.yml` | Third-party OAuth sign-in | [oauth.yml](oauth.md) |
 
-Restart after changing any of them. If `config/module.yml` or `config/oauth.yml` is missing, it is generated with the defaults at startup.
+## Applying changes
 
-> Older versions kept `udp`, `cdn`, `mqtt` and `contentModeration` in `config.yml`. On startup they are migrated into `config/module.yml` and then removed from `config.yml` (a `module.yml.bak` / `config.yml.bak` backup is written first); `module.yml` wins from then on.
+- **Settings read per request**, such as OAuth, CDN, and UDP addresses: save the YAML, then [reload from a plugin](../plugins/api/config.md#reloading) or restart the server. Saving the file alone does not apply changes.
+- **Resources initialized at startup**, such as listeners, database connections, and Redis: restart the server. Reload rereads the configuration but does not recreate these resources.
+
+## Upgrading from an older version
+
+At startup the server fills in missing `udp`, `cdn`, `mqtt`, and `contentModeration` keys in `config/module.yml` from the old `config.yml`. Values already in `module.yml` take precedence. Existing files are backed up before being rewritten, and legacy sections are removed from `config.yml` only after the migration is on disk. Default `module.yml` and `oauth.yml` files are also generated only at startup.
 
 ## Before going public
 

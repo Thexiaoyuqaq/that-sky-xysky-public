@@ -1,6 +1,6 @@
 # Module settings, split out of config.yml. Legacy sections still present in
 # config.yml are migrated here and removed from config.yml at startup
-# (backups: module.yml.bak / config.yml.bak). Read at startup; restart after editing.
+# (backups: module.yml.bak / config.yml.bak). Read at startup and on config reload.
 udp:
   # uri accepts two forms:
   # 1. Static assignment: "100.64.15.8:19132"

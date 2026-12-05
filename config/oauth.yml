@@ -1,4 +1,4 @@
-# Huawei OAuth sign-in (read at startup; restart after editing).
+# Huawei OAuth sign-in (read at startup and on config reload).
 # Endpoints: GET /account/auth/oauth_signin?type=Huawei
 #            GET /account/auth/oauth_redirect?code=...
 #
