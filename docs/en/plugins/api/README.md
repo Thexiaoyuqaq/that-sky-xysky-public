@@ -18,6 +18,7 @@ The object passed to `init(api)`. Event subscription is covered in [Writing plug
 | --- | --- |
 | [logger](logger.md) | Logging |
 | [db](db/README.md) | Repository index, grouped by category |
+| [database](database.md) | Raw SQL and transactions |
 | [staticData](static-data.md) | Reading and querying static data |
 | [dailyQuest](daily-quest.md) | Daily quests |
 | [eventEngine](event-engine.md) | Event engine |

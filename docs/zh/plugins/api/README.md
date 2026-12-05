@@ -18,6 +18,7 @@
 | --- | --- |
 | [logger](logger.md) | 日志 |
 | [db](db/README.md) | 数据库 Repository 索引，按分类查 |
+| [database](database.md) | 直接执行 SQL、事务 |
 | [staticData](static-data.md) | 静态数据读写和查询 |
 | [dailyQuest](daily-quest.md) | 每日任务 |
 | [eventEngine](event-engine.md) | 活动引擎 |
