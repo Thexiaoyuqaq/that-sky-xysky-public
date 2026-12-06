@@ -22,7 +22,7 @@ that-sky-xysky-public/
 │   ├── config.yml
 │   ├── cache.yml
 │   ├── module.yml         # udp / cdn / mqtt / 内容审核
-│   └── oauth.yml          # 华为 OAuth 登录
+│   └── oauth.yml          # 华为 / Steam 登录与绑定
 ├── data/
 │   ├── db/                # SQLite 数据库，第一次启动时生成
 │   ├── server/            # 商店、任务、Buff 等

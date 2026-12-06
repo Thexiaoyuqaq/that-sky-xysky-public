@@ -22,7 +22,7 @@ that-sky-xysky-public/
 │   ├── config.yml
 │   ├── cache.yml
 │   ├── module.yml         # udp / cdn / mqtt / moderation
-│   └── oauth.yml          # Huawei OAuth sign-in
+│   └── oauth.yml          # Huawei / Steam sign-in and linking
 ├── data/
 │   ├── db/                # SQLite database, created on first start
 │   ├── server/            # Shops, quests, buffs, etc.

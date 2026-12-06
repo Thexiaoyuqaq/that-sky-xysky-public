@@ -9,7 +9,7 @@
 | `config/config.yml` | 服务、数据库、JWT、游戏参数 | [config.yml](config.md) |
 | `config/cache.yml` | 缓存 | [cache.yml](cache.md) |
 | `config/module.yml` | `udp`、`cdn`、`mqtt`、`contentModeration` | [module.yml](module.md) |
-| `config/oauth.yml` | 第三方 OAuth 登录 | [oauth.yml](oauth.md) |
+| `config/oauth.yml` | Huawei / Steam 登录与绑定 | [oauth.yml](oauth.md) |
 
 ## 修改后如何生效
 
@@ -29,3 +29,4 @@
 - 按需打开内容审核，并部署对应的审核服务。
 - `udp.fallback` 别留 `127.0.0.1`。
 - 要用华为登录时，`config/oauth.yml` 的 `clientSecret` 和 `redirectUri` 必须换成自己的，不要沿用官方抓包里的域名。
+- 要用 Steam 登录时，`steam.realm` / `steam.redirectUri` 默认按请求 Host 推导；公网域名和请求 Host 不一致时两项一起填写。

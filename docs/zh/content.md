@@ -76,6 +76,19 @@
 
 `vars.json` 里参数很多，常用的比如 `candle_forge_cost`（锻造一根蜡烛要多少光）、`afk_time`（挂机判定秒数）。改之前先搜一下键名，确认没写错。
 
+### 设备能力
+
+`device_capabilities.json` 对应客户端的 `POST /account/device_capabilities/lookup`（需要游戏会话，请求带 `device_desc`）：
+
+```json
+{ "device_capabilities": null }
+```
+
+- `null`：不覆盖，客户端使用本地计算的 GPU 评分。
+- 对象：服务端覆盖，格式为 `{ "hash_id": 1, "gpu_rating": 10003 }`。
+- `hash_id` 必须非 0，客户端才会应用；改 `hash_id` 会让客户端重新应用这套能力。
+- `gpu_rating` 按整数评分处理，客户端的本地默认值是 `10003`。
+
 ## data/events/
 
 活动、季节、每周轮换都按时间表配。每个文件结构差不多：

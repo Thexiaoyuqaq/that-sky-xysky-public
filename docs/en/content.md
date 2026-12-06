@@ -76,6 +76,19 @@ Common fields in `quest_defs.json`:
 
 `vars.json` has a lot of keys. Common ones include `candle_forge_cost` (light needed per candle) and `afk_time` (seconds before a player counts as AFK). Search for the key before editing so you do not mistype it.
 
+### Device capabilities
+
+`device_capabilities.json` backs the client's `POST /account/device_capabilities/lookup` (session-authenticated; the request carries `device_desc`):
+
+```json
+{ "device_capabilities": null }
+```
+
+- `null`: no override; the client keeps its locally computed GPU rating.
+- Object: server override in the form `{ "hash_id": 1, "gpu_rating": 10003 }`.
+- `hash_id` must be non-zero or the client ignores the override. Changing it makes the client re-apply the capability set.
+- `gpu_rating` is an integer rating; the client's local default is `10003`.
+
 ## data/events/
 
 Events, seasons and weekly rotations are configured as schedules. The files share the same shape:

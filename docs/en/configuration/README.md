@@ -9,7 +9,7 @@ The server reads four config files at startup:
 | `config/config.yml` | Server, database, JWT, game settings | [config.yml](config.md) |
 | `config/cache.yml` | Cache | [cache.yml](cache.md) |
 | `config/module.yml` | `udp`, `cdn`, `mqtt`, `contentModeration` | [module.yml](module.md) |
-| `config/oauth.yml` | Third-party OAuth sign-in | [oauth.yml](oauth.md) |
+| `config/oauth.yml` | Huawei / Steam sign-in and linking | [oauth.yml](oauth.md) |
 
 ## Applying changes
 
@@ -29,3 +29,4 @@ At startup the server fills in missing `udp`, `cdn`, `mqtt`, and `contentModerat
 - Enable content moderation if you need it, and deploy the moderation service.
 - Do not leave `udp.fallback` at `127.0.0.1`.
 - If you use Huawei sign-in, replace `clientSecret` and `redirectUri` in `config/oauth.yml`; do not keep the official capture domain.
+- If you use Steam sign-in, `steam.realm` / `steam.redirectUri` derive from the request Host by default; set both explicitly when the public domain differs from the request Host.

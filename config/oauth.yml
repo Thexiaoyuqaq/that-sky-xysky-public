@@ -1,23 +1,76 @@
-# Huawei OAuth sign-in (read at startup and on config reload).
-# Endpoints: GET /account/auth/oauth_signin?type=Huawei
-#            GET /account/auth/oauth_redirect?code=...
+# Huawei / Steam account linking (read at startup and on configuration reload).
 #
-# Defaults are the official 0.35.6 values (client_id 105091411 and the official
-# callback). They belong to the same AGC client, so oauth_signin does not fail
-# with "redirect_uri not registered". The official callback lands on the official
-# server, so this web flow cannot complete on your own domain. To receive the
-# callback yourself, replace clientId / clientSecret / redirectUri together with
-# values from your own AppGallery Connect OAuth client.
+# Web OAuth:
+#   GET /account/auth/oauth_signin?type=Huawei|Steam[&token=<device_token>]
+#   GET /account/auth/oauth_signin?type=Huawei|Steam&token=<session>&bind=1
+#   GET /account/auth/oauth_redirect        (Huawei: code/state; Steam: openid.*)
+#   oauth_signin answers with a native 302; add ?format=html to get the old
+#   JS + meta debug page instead.
+#
+# `token` is normally the client's device_token (FCM token): Huawei forwards it
+# as nonce, Steam as openid.assoc_handle, and the Steam callback maps it back to
+# the account via devices.device_token. A real game session token (32 hex chars)
+# is also accepted and converted to a one-time state ticket; this is the only
+# web bind mode for Huawei unless the device token is already known.
+#
+# Native in-game linking (session-authenticated, preferred, no WebView):
+#   POST /account/link_external | /account/link_info_external | /account/unlink_external
+#
+# Huawei defaults are the official 0.35.6 values (client_id 105091411 + the
+# official callback). They belong to the same AGC client, so oauth_signin does
+# not fail with "redirect_uri not registered". The official callback lands on
+# the official server, so this web flow cannot complete on your own domain.
+# To receive the callback yourself, replace clientId / clientSecret / redirectUri
+# together with values from your own AppGallery Connect OAuth client.
 huawei:
+  # Enable GET /account/auth/oauth_signin?type=Huawei.
   enabled: false
+  # AGC OAuth client credentials. clientId/clientSecret/redirectUri must all
+  # belong to the same AppGallery Connect client.
   clientId: "105091411"
   clientSecret: ""
   scope: "openid profile"
+  # Huawei OAuth endpoints. Normally no need to change.
   authorizeUrl: "https://oauth-login.cloud.huawei.com/oauth2/v3/authorize"
   tokenUrl: "https://oauth-login.cloud.huawei.com/oauth2/v3/token"
-  # Official callback. Set this only together with a matching clientId/clientSecret.
-  # Leave empty to derive https://<request host>/account/auth/oauth_redirect.
+  # Used only when the id_token has no openid claim; the openid is what the
+  # native HMS client sends as external_credentials.player_id.
+  userInfoUrl: "https://oauth-login.cloud.huawei.com/oauth2/v3/userinfo"
+  # Callback registered in AGC. Official default; replace it together with
+  # clientId/clientSecret. Set it to "" to derive
+  # https://<request host>/account/auth/oauth_redirect (forced https).
   redirectUri: "https://live.radiance.thatgamecompany.com/account/auth/oauth_redirect"
-  # Optional deep link appended to the result page: {user_id} / {player_id} / {alias}
+  # Optional deep link appended to the result page:
+  # {user_id} / {player_id} / {alias} / {session}
+  # {session} is only issued when this template contains it.
   returnUrl: ""
+  # Timeout for the token / userinfo HTTP calls (ms).
+  timeoutMs: 5000
+
+# Steam uses OpenID 2.0 (not OAuth2). The callback shares
+# /account/auth/oauth_redirect with Huawei; openid.* query params select Steam.
+# Native link_external also supports Steam and is the preferred in-game path.
+steam:
+  # Enable GET /account/auth/oauth_signin?type=Steam.
+  enabled: false
+  # OpenID realm. Empty = derive from the request Host:
+  #   https://<request host>/account/auth/
+  # Set realm + redirectUri together when the public domain differs from the
+  # request Host (realm must be a prefix of redirectUri).
+  realm: ""
+  # OpenID return_to. Empty = derive
+  #   https://<request host>/account/auth/oauth_redirect
+  # The scheme is always https; x-forwarded-proto from the proxy is ignored.
+  redirectUri: ""
+  # Optional deep link appended to the result page:
+  # {user_id} / {player_id} / {alias} / {session}
+  # {session} is only issued when this template contains it.
+  returnUrl: "" # set null！
+  # Optional Steam Web API key; only used to fetch the persona name (alias).
+  # Linking works without it (alias is then null).
+  apiKey: ""
+  # OpenID endpoints. Normally no need to change.
+  verifyUrl: "https://steamcommunity.com/openid/login"
+  profilesUrl: "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/"
+  # Timeout for the check_authentication / profile HTTP calls (ms).
   timeoutMs: 5000
