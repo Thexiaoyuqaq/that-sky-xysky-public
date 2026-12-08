@@ -54,10 +54,14 @@ staticData 的方法分四层，从上往下越来越底层。**日常写插件�
 | `getLatestBuildVersion()` | `build_version.json` | 客户端版本、维护模式 |
 | `getPenpalNicknames()` | `penpal_nicknames.json` | 笔友昵称 |
 | `getPickupDefinitions()` | `pickup_definitions.json` | 拾取物定义 |
-| `getPickupEmitters()` | `pickup_emitters.generated.json` | 拾取物生成点 |
-| `getPickupEmitterOverrides()` | `pickup_emitter_overrides.json` | 生成点覆盖 |
+| `getPickupEmitters()` | `pickup_emitters.generated.json` | 从关卡资源生成的发射器基线 |
+| `getPickupEmittersOfficial()` | `pickup_emitters.official.json` | 从官服响应提取的发射器配置 |
+| `getPickupEmitterOverrides()` | `pickup_emitter_overrides.json` | 人工覆盖的发射器配置 |
 | `getVoteGroups()` | `vote_groups.json` | 投票分组 |
+| `getSeasons()` | `seasons.json` | 当前赛季 `current` 和上一赛季 `last` 的 ID |
 | `getRewardRotationDefs()` | `reward_rotation_defs.json` | 奖励轮换 |
+
+三个发射器读取方法各自返回原文件，不返回服务端合并后的配置。覆盖顺序和更新步骤见[静态内容](../../content.md#拾取物与发射器)。`getIapList()` 同样只读静态文件，不计算当前玩家已拥有的商品。
 
 另外 `getSpiritShops(num)` 按先祖编号取 `data/server/spirit_shops/<num>.json`，目前编号是 `0`、`1000`、`2000`。
 
@@ -266,4 +270,4 @@ const shop = api.staticData.store.getShop();
 
 **改完静态数据要重启吗？**
 
-要。改 `data/` 下的文件后，除非插件里显式清缓存，服务不会自动重读。
+建议重启。清理静态文件缓存只影响后续文件读取，不保证模块的运行时缓存也已重建（例如合并后的发射器目录）。

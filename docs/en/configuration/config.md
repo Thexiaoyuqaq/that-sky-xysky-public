@@ -129,7 +129,7 @@ game:
 ```
 
 - `initialCurrency`: starting currency for new accounts.
-- `dailyResetTimeZone`: the time zone used for daily quest and completion resets. The live game resets at midnight Pacific time; this default is `Asia/Shanghai`.
+- `dailyResetTimeZone`: the IANA time zone for server day boundaries. The default is `Asia/Shanghai` (midnight Beijing time). Daily quests, daily pickups, daily vote limits, forge rate resets and [heart-gift abilities](../content.md#trust-and-relationships) share this boundary. Generic shops use the same zone for daily, weekly, monthly and yearly resets. Event schedules use it only if `timezone` is omitted. Restart after changing it so scheduled tasks use the new boundary.
 - `support`: the URL returned when a player opens the support entry in game. `url` may contain `{user_id}` and `{language}`. If empty, the official `https://sky.support.thatgame.co/<language>/player_insights/<user_id>` form is used.
 
 ### Social feed

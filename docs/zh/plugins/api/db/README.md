@@ -2,14 +2,14 @@
 
 [插件文档](../../README.md) › [API](../README.md) › 数据库仓库
 
-`api.db` 是 Repository 集合，共 38 个仓库、368 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
+`api.db` 是 Repository 集合，共 39 个仓库、388 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
 
 ## 约定
 
 - 参数里的 `?` 表示可选。
 - `executor` 是可选的数据库事务执行器，传入后在该事务里执行。
-- “行”指单个对象，查不到返回 `null`。
-- “数组”指对象列表。
+- “行”指单个对象；查不到时的返回值以各方法为准（例如 `null` 或 `undefined`）。
+- “数组”指列表，元素以各方法为准。
 - 调用时都要 `await`。
 
 ## 用法
@@ -53,7 +53,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `userBindRepository` | 第三方账号绑定（Steam / Huawei） | 4 | [user-bind.md](user-bind.md) |
 | `authRepository` | 认证信息、登录处罚 | 3 | [auth.md](auth.md) |
 | `sessionRepository` | 登录会话 | 5 | [session.md](session.md) |
-| `deviceRepository` | 设备记录 | 3 | [device.md](device.md) |
+| `deviceRepository` | 设备记录与令牌 | 5 | [device.md](device.md) |
 | `inviteRepository` | 邀请码 | 5 | [invite.md](invite.md) |
 
 ### 玩家数据
@@ -88,7 +88,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `friendshipRepository` | 好友、能力、星座页 | 46 | [friendship.md](friendship.md) |
+| `friendshipRepository` | 好友、能力、星座页 | 47 | [friendship.md](friendship.md) |
 | `followerRepository` | 关注关系 | 6 | [follower.md](follower.md) |
 | `chatRepository` | 聊天记录、聊天违规 | 3 | [chat.md](chat.md) |
 | `messageRepository` | 站内消息 | 18 | [message.md](message.md) |
@@ -103,6 +103,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `questRepository` | 任务与完成记录 | 24 | [quest.md](quest.md) |
 | `seasonRepository` | 季节进度 | 1 | [season.md](season.md) |
 | `voteRepository` | 投票 | 9 | [vote.md](vote.md) |
+| `dailyResetStateRepository` | 每日重置任务的完成日键 | 2 | [daily-reset-state.md](daily-reset-state.md) |
 
 ### 内容与记录
 

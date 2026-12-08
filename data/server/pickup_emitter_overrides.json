@@ -12,5 +12,20 @@
     "     都在 6 个槽位以内；服务端会自动补零对齐。"
   ],
   "defaults": {},
-  "emitters": []
+  "emitters": [
+    {
+      "emitterName": "RainGrandmaTable",
+      "levelId": 2720691892,
+      "eventName": "social_rain_grandmatable",
+      "preactiveDuration": 5,
+      "activeDuration": 10,
+      "emitInterval": 60,
+      "chunksPerEmit": 6,
+      "chunkSizeAmount": [9, 0, 0],
+      "chunkSizeLikelihood": [1, 0, 0],
+      "poolName": "global_social_tables",
+      "poolAmount": 1000,
+      "currencyType": "wax"
+    }
+  ]
 }

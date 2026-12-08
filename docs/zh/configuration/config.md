@@ -129,7 +129,7 @@ game:
 ```
 
 - `initialCurrency`：新账号的初始货币。
-- `dailyResetTimeZone`：每日任务、完成状态的刷新时区。官方按太平洋时间 0 点刷新，这里默认写的是 `Asia/Shanghai`，按自己需要改。
+- `dailyResetTimeZone`：服务器日界使用的 IANA 时区，默认 `Asia/Shanghai`（北京时间 00:00）。每日任务、按日刷新的拾取物、投票每日额度、锻造日重置和[好友送心能力](../content.md#信任和关系)共用这个日界。通用商店按日、周、月、年计算重置时也使用这个时区。活动时间表省略 `timezone` 时才用这里的值。修改后重启服务，让定时任务按新的日界重新安排。
 - `support`：游戏里点客服入口时返回的地址。`url` 里可以用 `{user_id}` 和 `{language}` 占位。留空就用官方的 `https://sky.support.thatgame.co/<language>/player_insights/<user_id>`。
 
 ### Social Feed

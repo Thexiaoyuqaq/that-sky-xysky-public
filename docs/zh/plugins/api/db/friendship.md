@@ -31,6 +31,7 @@
 | `addAbility` | `userId, friendId, ability` | 无 | 追加一个能力并同步到提示 |
 | `addAbilities` | `userId, friendId, abilities` | 无 | 批量追加能力并同步到提示 |
 | `checkAbilityUnlock` | `userId, friendId, ability` | `boolean` | 是否拥有某个能力 |
+| `removeAbilitiesEverywhere` | `abilityIds`（ID 数组） | 数字 | 从所有好友记录的 `abilities` 和 `hints` 中移除给定 ID，返回修改的行数，双向各算一行。没有有效 ID 时返回 `0` |
 | `deleteRelationshipHint` | `userId, friendId, hintType` | 无 | 删除一个提示 |
 | `getFriendIds` | `userId` | 数组 | 返回好友 ID |
 | `getFriendsByIds` | `userId, playerIds` | 数组 | 按 ID 批量查好友，带对方软删除状态和用户名 |

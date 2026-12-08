@@ -31,6 +31,7 @@ Friendships, abilities, constellation pages and blocking. Access with `api.db.fr
 | `addAbility` | `userId, friendId, ability` | Nothing | Add one ability and sync it to hints |
 | `addAbilities` | `userId, friendId, abilities` | Nothing | Add several abilities and sync them to hints |
 | `checkAbilityUnlock` | `userId, friendId, ability` | `boolean` | Whether the ability is unlocked |
+| `removeAbilitiesEverywhere` | `abilityIds` (array of IDs) | Number | Remove the given IDs from `abilities` and `hints` across all friendships. Returns the number of changed rows, counting each direction separately, or `0` if no valid IDs were supplied |
 | `deleteRelationshipHint` | `userId, friendId, hintType` | Nothing | Remove one hint |
 | `getFriendIds` | `userId` | Array | Friend IDs |
 | `getFriendsByIds` | `userId, playerIds` | Array | Batch lookup with the other side's soft-delete state and username |

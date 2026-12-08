@@ -15,10 +15,32 @@
 | `shop.json` | 主商店的货架和价格 |
 | `generic_shops.json` | 通用商店 |
 | `spirit_shops/*.json` | 先祖商店，一个文件对应一个先祖 |
-| `iap_list.json` | 内购商品列表 |
+| `iap_list.json` | 内购商品定义：商品 ID、类型、解锁项、货币奖励、能否赠送 |
 | `product_info.json` | 商品信息 |
 
 商店条目一般包含物品名、`unlockid`、价格 `unlock_cost`、货币类型 `currency_type`、是否上架 `listed`。`currency_type` 要能在 `currency_defs.json` 里找到。
+
+内购和好友送礼的商品规则配置在 `iap_list.json`，不是 `shop.json`。
+
+- `POST /account/commerce/friend_info` 的 `purchased_non_consumables` 是**好友已拥有**的非消耗型商品 ID，由好友的 `item_unlocks` 与商品的 `unlocks` 对照得出，不限于当前玩家送过的订单。套装有任意一项解锁命中就会列入，客户端据此排除已拥有的商品。
+- `last_gift_time` 单独统计当前玩家向该好友送礼的最近完成时间（Unix 秒，无记录为 `0`）。`POST /account/iaplist` 则按当前玩家的物品解锁返回已拥有的商品。
+- `type: "Consumable"` 的商品不会进入已拥有列表，例如普通蜡烛和季蜡包。是否能送礼另看 `giftable`；`PRODUCT_NOT_GIFTABLE` 表示该商品不允许送给其他玩家。
+
+### 赛季配置
+
+`data/server/seasons.json` 用数字指定当前和上一赛季的 ID：
+
+```json
+{
+  "current": 32,
+  "last": 31
+}
+```
+
+- `current`：季卡商品（如 `SPASSR`、`SPASSP3`）成功到账时，服务端将 `{{Seasons::iap_unlocks_*}}` 模板转换为 `season_pass_<current>`，写入收货玩家的 `item_unlocks`。商品配置里的货币奖励仍按原定义发放。
+- `last`：客户端请求 `POST /account/season_finalize` 时结算的赛季。服务端将剩余季蜡按 1:1 转为普通蜡烛，并写入 `season_finish_<last>`。例如 `last: 31` 对应 `season_finish_31`。
+
+切季时将 `current` 和 `last` 配成客户端对应的赛季 ID，并同步检查 `data/events/season.yaml` 中的活动时间。这个 JSON 只决定解锁和结算用的 ID，不会自动切换活动时间表。
 
 ### 任务和奖励
 
@@ -54,7 +76,24 @@
 | `trust_activity_defs.json` | 信任活动 |
 | `trust_group_defs.json` | 信任分组 |
 | `trust_tier_defs.json` | 信任等级 |
-| `relationship_abilities.json` | 好友互动能力 |
+| `relationship_abilities.json` | 好友互动能力，包括按日重置的送心能力 |
+
+服务端在 [`game.dailyResetTimeZone`](configuration/config.md#游戏参数) 的 00:00 重置送心能力。清理范围由 `relationship_defs` 里 `trust_activity: "player_heart_gift"` 的条目决定（当前为 `gift`、`gift_hearts`），也包括这些条目在 `give_also` 中指定的能力 ID。任务从好友关系的 `abilities` 和 `hints` 数组中移除这些 ID，恢复未解锁状态，不删除好友关系。
+
+启动时如果没有当天的完成记录（例如首次升级，或停服期间跨天），会立即补跑一次，不必等到次日。完成记录保存在 [`daily_reset_state`](plugins/api/db/daily-reset-state.md)；正常重启时已有当日记录就跳过补跑。
+
+### 拾取物与发射器
+
+| 文件 | 作用 |
+| --- | --- |
+| `pickup_definitions.json` | 拾取物、所属关卡、货币及重置方式的定义 |
+| `pickup_emitters.generated.json` | 从关卡资源生成的发射器基线；优先用工具重新生成 |
+| `pickup_emitters.official.json` | 从官服 `get_level_pickups` 响应提取的发射器配置，不包含玩家的收集状态 |
+| `pickup_emitter_overrides.json` | 人工覆盖，优先级最高 |
+
+加载顺序是 `generated` → `official` → 人工覆盖。`official` 按 `(emitterName, levelId)` 替换该实例的整组事件配置，一个实例可以有多个事件；未覆盖到的实例保留基线。人工覆盖先应用 `defaults`，再按文件顺序应用匹配的 `emitters` 条目。每条按 `emitterName` 匹配，可选 `levelId` 限定关卡；不会按 `eventName` 匹配单个事件。修改后重启服务以重新构建运行时目录。
+
+`resetPeriod: "daily"` 的拾取物（包括每日季蜡）随服务器日界刷新。相同全局拾取物 ID 在其出现的关卡间共享收集状态；归属活动和重置方式是两个不同的设置，活动门控不等于每天刷新。发射器的 `collected` 和 `last_chunk_seq` 来自玩家状态，不要写入静态配置。
 
 ### 其他
 
@@ -65,9 +104,6 @@
 | `motd.json` | 登录公告、按钮链接 |
 | `map_defs.json` | 地图定义 |
 | `device_capabilities.json` | 设备能力 |
-| `pickup_definitions.json` | 拾取物定义 |
-| `pickup_emitters.generated.json` | 拾取物生成点，标了 generated，最好用工具生成别手改 |
-| `pickup_emitter_overrides.json` | 对生成点的覆盖 |
 | `radiance_spawn_defs.json` | 光芒刷新 |
 | `star_tag_defs.json` | 星标 |
 | `video_defs.json` | 视频 |
@@ -91,7 +127,7 @@
 
 ## data/events/
 
-活动、季节、每周轮换都按时间表配。每个文件结构差不多：
+活动、季节、每周轮换都按时间表配。服务端把 `data/events/` 顶层的 `.yaml` 和 `.yml` 文件合成一份文档：存在 `events.yaml` 时先读它，各文件的 `collections` 会拼接。多个文件中重复的全局字段需要一致，不会静默覆盖。示例：
 
 ```yaml
 version: 3
@@ -121,14 +157,14 @@ collections:
 
 字段含义：
 
-- `timezone`：下面所有时间按这个时区算。
-- `validWindowSec`：时间窗口的容差。
+- `timezone`：用于解释没有显式时区的活动时间。省略时使用 [`game.dailyResetTimeZone`](configuration/config.md#游戏参数)。
+- `validWindowSec`：从 `server_time` 到时间表 `valid_until` 的秒数，不是活动触发容差。
 - `defaults.duration`：没写 `duration` 时用这个。
 - `anchors`：给周期计算用的基准时间点，比如赛季起点。
 - `collections`：一组活动。`enabled: false` 整组不生效。
-- `select.mode`：`all` 全开，`random` 从组里随机挑。
+- `select.mode`：`all` 选择组内全部条目，`random` 随机选取，`rotation` 按轮次选取。
 
-单个活动的开始时间有三种写法：
+单个活动的开始时间有多种写法，常用的有：
 
 - `at: '2025-08-29T15:00:00'`：固定时间点。
 - `daily: '00:00'`：每天这个时刻开始。

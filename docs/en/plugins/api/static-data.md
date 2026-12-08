@@ -54,10 +54,14 @@ Returns the parsed file contents. A missing file returns `null`.
 | `getLatestBuildVersion()` | `build_version.json` | Client version, maintenance mode |
 | `getPenpalNicknames()` | `penpal_nicknames.json` | Pen pal nicknames |
 | `getPickupDefinitions()` | `pickup_definitions.json` | Pickup definitions |
-| `getPickupEmitters()` | `pickup_emitters.generated.json` | Pickup spawn points |
-| `getPickupEmitterOverrides()` | `pickup_emitter_overrides.json` | Spawn point overrides |
+| `getPickupEmitters()` | `pickup_emitters.generated.json` | Emitter baseline generated from level assets |
+| `getPickupEmittersOfficial()` | `pickup_emitters.official.json` | Emitter settings extracted from live server responses |
+| `getPickupEmitterOverrides()` | `pickup_emitter_overrides.json` | Manual emitter overrides |
 | `getVoteGroups()` | `vote_groups.json` | Vote groups |
+| `getSeasons()` | `seasons.json` | Current (`current`) and previous (`last`) season IDs |
 | `getRewardRotationDefs()` | `reward_rotation_defs.json` | Reward rotations |
+
+Each emitter getter returns its own file, not the server's merged configuration. See [Static content](../../content.md#pickups-and-emitters) for precedence and update instructions. `getIapList()` also reads only the static file; it does not calculate which products the current player owns.
 
 `getSpiritShops(num)` additionally reads `data/server/spirit_shops/<num>.json`. The current IDs are `0`, `1000` and `2000`.
 
@@ -266,4 +270,4 @@ No. It updates the cache after writing.
 
 **Do I need to restart after changing static data?**
 
-Yes. Unless a plugin explicitly clears the cache, the server does not re-read files under `data/` on its own.
+A restart is recommended. Clearing the static file cache affects later file reads but does not necessarily rebuild runtime caches, such as the merged emitter catalog.

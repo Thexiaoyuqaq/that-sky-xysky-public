@@ -1,0 +1,9 @@
+{
+  "_readme": [
+    "current / last 直接写赛季序号（客户端季卡解锁是 season_pass_<序号>）。",
+    "例：current=32 → season_pass_32；last=31 → season_pass_31。",
+    "切赛季要求改两个值。last用于季节完成在item_unlock表写season_finish_{last_id}，多数因为乱改季节导致季节无法完成的都因为last没有改是已存在的或者客户端记录的id和服务器的不匹配"
+  ],
+  "current": 32,
+  "last": 31
+}
