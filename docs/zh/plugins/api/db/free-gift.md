@@ -14,3 +14,5 @@
 | `getFreeGift` | `giftId` | 行或 `null` | 按礼物 ID 查询 |
 | `claimPendingFreeGift` | `giftId, toUserId` | `boolean` | 领取待领取礼物 |
 | `countPendingGifts` | `userId` | 数字 | 返回待领取礼物数量 |
+| `getSentMessageGifts` | `userId` | 数组 | 返回我送出的蜡烛礼物（`gift_type: 'gift'`），含已被领取的（status 为 `pending` 或 `claimed`），供 `get_pending_messages` 使用 |
+| `getReceivedMessageGifts` | `userId, excludeFreeGifts = false` | 数组 | 返回待我领取的礼物；`excludeFreeGifts` 为 `true` 时排除 `gift_heart_wax` / `gift_wax` 类型 |

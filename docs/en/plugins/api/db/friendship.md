@@ -16,7 +16,7 @@ Friendships, abilities, constellation pages and blocking. Access with `api.db.fr
 | `isOnline` | `userId` | `boolean` | Online within the last 5 minutes |
 | `addFriend` | `userId, friendId, customName?` | Nothing | Insert or update a friendship and nickname |
 | `setFriendName` | `userId, friendId, customName` | Nothing | Set the friend nickname |
-| `softDeleteFriend` | `userId, friendId` | Nothing | Soft-delete and remove from the constellation |
+| `softDeleteFriend` | `userId, friendId` | Nothing | Soft-delete (keeps the constellation star; the statue carries `local_soft_deleted`) |
 | `restoreFriend` | `userId, friendId` | Nothing | Restore and add back to the constellation |
 | `areFriends` | `userId1, userId2` | `boolean` | Both directions must be active and unblocked |
 | `getBlockedFriends` | `userId` | Array | Blocked friends |
@@ -55,3 +55,12 @@ Friendships, abilities, constellation pages and blocking. Access with `api.db.fr
 | `getFriendshipWithUsername` | `userId, friendId` | Row or `null` | Friendship row plus username |
 | `setFriendBlocked` | `userId, friendId, blocked` | Nothing | Set the blocked flag |
 | `isUserBlocked` | `userId, targetId` | `boolean` | Whether `userId` blocked `targetId` |
+| `getActiveFriendIds` | `userId` | Array | Friend IDs not soft-deleted and not blocked |
+| `getConstellationFriendIds` | `userId` | Array | Friend IDs displayable in the constellation / statues: only "blocked by me" is excluded; deleted and blocked-by-them relations stay |
+| `getConstellationFriendIdsAmong` | `userId, playerIds` | `Set` | Filter the given IDs to displayable friends (lowercase match) |
+| `getFriendDisplayCount` | `userId` | Number | The friend total shown to the client: excludes "blocked by me", includes deleted |
+| `getFriendGistRows` | `userId` | Array | Rows for the friend gist (excludes "blocked by me", includes deleted), used by `get_all_friend_gist` |
+| `getChatSuppressedRelationIds` | `userId, candidateIds` | `Set` | Users who cannot see each other's chat: any block / delete / mute in either direction matches |
+| `setFriendMute` | `userId, friendId, muted` | `boolean` | Set the friend mute switch; returns `false` when the friendship does not exist |
+| `clearFriendshipBlockAndDeleteBidirectional` | `userId, friendId` | Nothing | Clear block and soft-delete flags in both directions (used when re-adding via invite) |
+| `reconcileFriendConstellationPages` | `userId, options?` | Array | Clean the constellation pages: remove entries for unfriended / blocked friends, repair broken nodes, never auto-fills |

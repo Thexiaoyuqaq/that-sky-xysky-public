@@ -16,7 +16,7 @@
 | `isOnline` | `userId` | `boolean` | 玩家 5 分钟内是否在线 |
 | `addFriend` | `userId, friendId, customName?` | 无 | 插入或更新好友记录和备注 |
 | `setFriendName` | `userId, friendId, customName` | 无 | 设置好友备注 |
-| `softDeleteFriend` | `userId, friendId` | 无 | 软删除好友并从星座页移除 |
+| `softDeleteFriend` | `userId, friendId` | 无 | 软删除好友（保留星盘星位，statue 带 `local_soft_deleted`） |
 | `restoreFriend` | `userId, friendId` | 无 | 恢复好友并加回星座页 |
 | `areFriends` | `userId1, userId2` | `boolean` | 双向都未删除且未拉黑才算好友 |
 | `getBlockedFriends` | `userId` | 数组 | 返回被拉黑的好友 |
@@ -55,3 +55,12 @@
 | `getFriendshipWithUsername` | `userId, friendId` | 行或 `null` | 返回好友记录和用户名 |
 | `setFriendBlocked` | `userId, friendId, blocked` | 无 | 设置拉黑状态 |
 | `isUserBlocked` | `userId, targetId` | `boolean` | `userId` 是否拉黑了 `targetId` |
+| `getActiveFriendIds` | `userId` | 数组 | 返回未软删除且未拉黑的好友 ID |
+| `getConstellationFriendIds` | `userId` | 数组 | 返回星盘 / 雕像可展示的好友 ID：只排除“我拉黑”的，删除与被拉黑/删除关系保留 |
+| `getConstellationFriendIdsAmong` | `userId, playerIds` | `Set` | 在给定 ID 里筛出可展示的好友（小写匹配） |
+| `getFriendDisplayCount` | `userId` | 数字 | 客户端显示的好友总数：排除“我拉黑”，包含已删除 |
+| `getFriendGistRows` | `userId` | 数组 | 返回好友 gist 行（排除“我拉黑”，包含已删除），供 `get_all_friend_gist` 使用 |
+| `getChatSuppressedRelationIds` | `userId, candidateIds` | `Set` | 返回不能互相看到聊天的用户：任一方拉黑 / 删除 / 禁聊即命中 |
+| `setFriendMute` | `userId, friendId, muted` | `boolean` | 设置好友禁聊开关；关系不存在返回 `false` |
+| `clearFriendshipBlockAndDeleteBidirectional` | `userId, friendId` | 无 | 双向清空拉黑和软删除标记（邀请重新加好友时使用） |
+| `reconcileFriendConstellationPages` | `userId, options?` | 数组 | 清理星座页：移除已解除好友 / 拉黑的条目，修复损坏节点，不自动补位 |

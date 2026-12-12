@@ -2,7 +2,7 @@
 
 [插件文档](../../README.md) › [API](../README.md) › 数据库仓库
 
-`api.db` 是 Repository 集合，共 39 个仓库、388 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
+`api.db` 是 Repository 集合，共 39 个仓库、400 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
 
 ## 约定
 
@@ -60,7 +60,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `playerDataRepository` | 存档、外观、检查点 | 8 | [player-data.md](player-data.md) |
+| `playerDataRepository` | 存档、外观、检查点 | 9 | [player-data.md](player-data.md) |
 | `playerStatusRepository` | 在线状态、所在地图 | 8 | [player-status.md](player-status.md) |
 | `playerVarRepository` | 玩家变量 | 3 | [player-var.md](player-var.md) |
 | `achievementRepository` | 成就统计 | 3 | [achievement.md](achievement.md) |
@@ -80,7 +80,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `commerceRepository` | 订单、内购 | 14 | [commerce.md](commerce.md) |
 | `consumableRepository` | 消耗品 | 14 | [consumable.md](consumable.md) |
 | `forgeRateRepository` | 锻造速率 | 3 | [forge-rate.md](forge-rate.md) |
-| `freeGiftRepository` | 免费礼物 | 6 | [free-gift.md](free-gift.md) |
+| `freeGiftRepository` | 免费礼物 | 8 | [free-gift.md](free-gift.md) |
 | `redemptionRepository` | 兑换码 | 4 | [redemption.md](redemption.md) |
 | `lootboxRepository` | 宝箱 | 2 | [lootbox.md](lootbox.md) |
 
@@ -88,7 +88,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `friendshipRepository` | 好友、能力、星座页 | 47 | [friendship.md](friendship.md) |
+| `friendshipRepository` | 好友、能力、星座页 | 56 | [friendship.md](friendship.md) |
 | `followerRepository` | 关注关系 | 6 | [follower.md](follower.md) |
 | `chatRepository` | 聊天记录、聊天违规 | 3 | [chat.md](chat.md) |
 | `messageRepository` | 站内消息 | 18 | [message.md](message.md) |

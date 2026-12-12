@@ -14,3 +14,5 @@ Free gifts. Access with `api.db.freeGiftRepository`.
 | `getFreeGift` | `giftId` | Row or `null` | Query by gift ID |
 | `claimPendingFreeGift` | `giftId, toUserId` | `boolean` | Claim a pending gift |
 | `countPendingGifts` | `userId` | Number | Pending gift count |
+| `getSentMessageGifts` | `userId` | Array | Candle gifts I sent (`gift_type: 'gift'`), including claimed ones (status `pending` or `claimed`), used by `get_pending_messages` |
+| `getReceivedMessageGifts` | `userId, excludeFreeGifts = false` | Array | Gifts waiting for me; with `excludeFreeGifts` set, `gift_heart_wax` / `gift_wax` types are excluded |

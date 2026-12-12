@@ -2,7 +2,7 @@
 
 [Plugins](../../README.md) › [API](../README.md) › Database repositories
 
-`api.db` is the repository collection: 39 repositories and 388 public methods. Every repository is a singleton, and every method is `async` and returns a Promise.
+`api.db` is the repository collection: 39 repositories and 400 public methods. Every repository is a singleton, and every method is `async` and returns a Promise.
 
 ## Conventions
 
@@ -60,7 +60,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
-| `playerDataRepository` | Save data, outfit, checkpoints | 8 | [player-data.md](player-data.md) |
+| `playerDataRepository` | Save data, outfit, checkpoints | 9 | [player-data.md](player-data.md) |
 | `playerStatusRepository` | Online status, current level | 8 | [player-status.md](player-status.md) |
 | `playerVarRepository` | Player variables | 3 | [player-var.md](player-var.md) |
 | `achievementRepository` | Achievement stats | 3 | [achievement.md](achievement.md) |
@@ -80,7 +80,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 | `commerceRepository` | Orders and purchases | 14 | [commerce.md](commerce.md) |
 | `consumableRepository` | Consumables | 14 | [consumable.md](consumable.md) |
 | `forgeRateRepository` | Forge rates | 3 | [forge-rate.md](forge-rate.md) |
-| `freeGiftRepository` | Free gifts | 6 | [free-gift.md](free-gift.md) |
+| `freeGiftRepository` | Free gifts | 8 | [free-gift.md](free-gift.md) |
 | `redemptionRepository` | Redemption codes | 4 | [redemption.md](redemption.md) |
 | `lootboxRepository` | Lootboxes | 2 | [lootbox.md](lootbox.md) |
 
@@ -88,7 +88,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
-| `friendshipRepository` | Friends, abilities, constellation | 47 | [friendship.md](friendship.md) |
+| `friendshipRepository` | Friends, abilities, constellation | 56 | [friendship.md](friendship.md) |
 | `followerRepository` | Follow relationships | 6 | [follower.md](follower.md) |
 | `chatRepository` | Chat messages and violations | 3 | [chat.md](chat.md) |
 | `messageRepository` | In-game mail | 18 | [message.md](message.md) |

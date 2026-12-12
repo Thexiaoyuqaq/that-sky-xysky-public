@@ -14,6 +14,7 @@
     "awardshow_wax_max_delay": 20,
     "beta_mode": 0,
     "c_max_friend_pages": 6,
+    "c_max_friends_per_friend_page": 10,
     "candle_forge_cost": 150,
     "carl": "06609880-a195-44c1-81f9-7958e0199efa",
     "challenge_attempts_to_rank": 10,
