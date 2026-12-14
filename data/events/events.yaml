@@ -17,12 +17,24 @@ collections:
   - id: dusk_embersanctuary_on
     at: '2025-08-29T15:00:00'
     duration: 99999999
-  - id: dusk_darkstone_0
-    daily: '00:00'
-    duration: 1440
-  - id: dusk_darkstone_1
-    daily: '00:00'
-    duration: 1440
+# - id: darkstone  // 黑石，但是结算没做
+#   title: Darkstone Rotation
+#   enabled: true
+#   select:
+#     mode: all
+#   events:
+#   - id: dusk_darkstone_0
+#     cycle: { every: 1d, total: 2, index: 0, anchor: '2026-04-10T15:00:00', count: 2 }
+#     duration: 1440
+#   - id: dusk_darkstone_1
+#     cycle: { every: 1d, total: 2, index: 1, anchor: '2026-04-10T15:00:00', count: 2 }
+#     duration: 1440
+#   - id: rain_darkstone_0
+#     cycle: { every: 1d, total: 2, index: 0, anchor: '2026-04-10T15:00:00', count: 2 }
+#     duration: 1440
+#   - id: rain_darkstone_1
+#     cycle: { every: 1d, total: 2, index: 1, anchor: '2026-04-10T15:00:00', count: 2 }
+#     duration: 1440
 - id: evergreen_misc
   title: Evergreen Misc
   enabled: true
@@ -98,16 +110,6 @@ collections:
     at: '2023-04-20T15:00:00'
     duration: 99999999
 
-- id: radiance
-  title: Radiance
-  enabled: true
-  select:
-    mode: all
-  events:
-  - id: radiant_darkstone_enable
-    at: '2025-01-20T16:00:00'
-    duration: 99999999
-
 - id: social_daily
   title: Social Daily
   enabled: true
@@ -148,3 +150,22 @@ collections:
   - id: day_boat
     daily: '00:00'
     duration: 1440
+
+- id: radiance
+  title: Radiance
+  enabled: true
+  select:
+    mode: all
+  events:
+  - id: radiant_darkstone_enable
+    at: '2025-01-20T16:00:00'
+    duration: 99999999
+  - id: radiant_darkstone_spawn
+    round: { every: 1h, anchor: '2020-04-20T08:00:00', count: 2 }
+    duration: 59
+  - id: radiant_darkstone_despawn_warning
+    times: [ '00:58', '01:58', '02:58', '03:58', '04:58', '05:58', '06:58', '07:58', '08:58', '09:58', '10:58', '11:58', '12:58', '13:58', '14:58', '15:58', '16:58', '17:58', '18:58', '19:58', '20:58', '21:58', '22:58', '23:58' ]
+    duration: 1
+  - id: radiant_darkstone_despawn
+    times: [ '00:59', '01:59', '02:59', '03:59', '04:59', '05:59', '06:59', '07:59', '08:59', '09:59', '10:59', '11:59', '12:59', '13:59', '14:59', '15:59', '16:59', '17:59', '18:59', '19:59', '20:59', '21:59', '22:59', '23:59' ]
+    duration: 1

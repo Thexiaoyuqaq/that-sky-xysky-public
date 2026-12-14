@@ -21,7 +21,7 @@ udp:
 cdn:
   request_token: false
   # Public host handed to the client (hardcoded https by the client).
-  host: ""
+  host: "abc.cn"
   # Control-plane endpoint used by POST /token. Empty = https://<host>.
   # Set an explicit http(s) URL when cdnapi is reached internally over plain
   # HTTP, or when it lives on a different path/host than the public CDN.
@@ -29,7 +29,7 @@ cdn:
   # Sent to the client as X-CDN-Prefix (usually empty).
   prefix: ""
   # Server-to-server credential, must match cdnapi's cdn.apiKey.
-  apiKey: ""
+  apiKey: "123123"
   timeoutMs: 3000
   # Reuse an issued token for at most this long (also capped by expires_at).
   tokenCacheSeconds: 300
