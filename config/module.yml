@@ -15,15 +15,26 @@ udp:
 
 # Resource CDN API (cdnapi). POST /service/auth/api/v1/token asks it for a
 # per-player token and hands host/prefix/token to the client.
-# Empty host = resource sync disabled (client issues no CDN requests).
+# Empty host or request_token: false = resource sync disabled (the client
+# issues no CDN requests). An empty token is never faked.
 # https://github.com/that-sky-project/that-sky-skycdn-api
 cdn:
   request_token: false
-  host: "127.0.0.1:1234"
+  # Public host handed to the client (hardcoded https by the client).
+  host: ""
+  # Control-plane endpoint used by POST /token. Empty = https://<host>.
+  # Set an explicit http(s) URL when cdnapi is reached internally over plain
+  # HTTP, or when it lives on a different path/host than the public CDN.
+  apiUrl: ""
   # Sent to the client as X-CDN-Prefix (usually empty).
   prefix: ""
+  # Server-to-server credential, must match cdnapi's cdn.apiKey.
   apiKey: ""
   timeoutMs: 3000
+  # Reuse an issued token for at most this long (also capped by expires_at).
+  tokenCacheSeconds: 300
+  # Cache failures briefly so a down cdnapi does not stall every login.
+  failureCacheSeconds: 15
 
 mqtt:
   brokerUrl: ""

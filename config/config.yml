@@ -77,7 +77,6 @@ game:
     defaultLanguage: "zh"
 
   socialFeed:
-    # 有效期（正整数天）；推荐查询实时限制，启动或配置重载时按原始创建时间校正历史 expire_at。
     socialFeedExpireDays: 14
     uri: "serveruri.cn"
     curatedFeeds:
