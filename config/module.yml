@@ -12,6 +12,9 @@ udp:
   # Point this at a real game node; 127.0.0.1:201 only makes sense for a
   # single-machine deployment.
   fallback: "127.0.0.1:201"
+  # Bearer token sent to the QWD room manager (Authorization: Bearer ...).
+  # Must match qwd's http.apiToken. Empty = no auth header.
+  apiToken: ""
 
 # Resource CDN API (cdnapi). POST /service/auth/api/v1/token asks it for a
 # per-player token and hands host/prefix/token to the client.
