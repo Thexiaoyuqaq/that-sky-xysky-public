@@ -2,12 +2,12 @@
 
 [Plugins](../../README.md) › [API](../README.md) › Database repositories
 
-`api.db` is the repository collection: 39 repositories and 400 public methods. Every repository is a singleton, and every method is `async` and returns a Promise.
+`api.db` is the repository collection. This index lists 39 repositories and 402 methods. Every repository is a singleton, and every method is `async` and returns a Promise.
 
 ## Conventions
 
 - A `?` in a parameter list means optional.
-- `executor` is an optional database transaction executor; when passed, the call runs inside it.
+- To group writes in one transaction, call the repository methods inside `api.database.transaction(async () => { ... })`. They automatically use the current transaction; do not pass an `executor`.
 - “Row” means a single object. See the method's return type for a missing row (for example, `null` or `undefined`).
 - “Array” means a list; its element type depends on the method.
 - Always `await` these calls.
@@ -88,7 +88,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
-| `friendshipRepository` | Friends, abilities, constellation | 56 | [friendship.md](friendship.md) |
+| `friendshipRepository` | Friends, abilities, constellation, block status in both directions | 58 | [friendship.md](friendship.md) |
 | `followerRepository` | Follow relationships | 6 | [follower.md](follower.md) |
 | `chatRepository` | Chat messages and violations | 3 | [chat.md](chat.md) |
 | `messageRepository` | In-game mail | 18 | [message.md](message.md) |

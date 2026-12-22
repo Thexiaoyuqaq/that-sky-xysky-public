@@ -2,12 +2,12 @@
 
 [插件文档](../../README.md) › [API](../README.md) › 数据库仓库
 
-`api.db` 是 Repository 集合，共 39 个仓库、400 个公开方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
+`api.db` 是 Repository 集合。本页索引列出了 39 个仓库、402 个方法。每个仓库都是单例，方法都是 `async`，返回 Promise。
 
 ## 约定
 
 - 参数里的 `?` 表示可选。
-- `executor` 是可选的数据库事务执行器，传入后在该事务里执行。
+- 需要把多次写入放在同一事务时，在 `api.database.transaction(async () => { ... })` 内调用仓库方法；仓库自动使用当前事务，无须传入 `executor`。
 - “行”指单个对象；查不到时的返回值以各方法为准（例如 `null` 或 `undefined`）。
 - “数组”指列表，元素以各方法为准。
 - 调用时都要 `await`。
@@ -88,7 +88,7 @@ const currency = await api.db.currencyRepository.addCurrency(userId, 'candles', 
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `friendshipRepository` | 好友、能力、星座页 | 56 | [friendship.md](friendship.md) |
+| `friendshipRepository` | 好友、能力、星座页、双向拉黑状态 | 58 | [friendship.md](friendship.md) |
 | `followerRepository` | 关注关系 | 6 | [follower.md](follower.md) |
 | `chatRepository` | 聊天记录、聊天违规 | 3 | [chat.md](chat.md) |
 | `messageRepository` | 站内消息 | 18 | [message.md](message.md) |
