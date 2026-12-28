@@ -2,22 +2,32 @@
 
 [Plugins](../../README.md) › [API](../README.md) › [Database](README.md)
 
-Pickup state. Access with `api.db.pickupStateRepository`.
+Pickup state (whether a pickup was already collected in a period). Access with `api.db.pickupStateRepository`. Data in `pickup_states`.
 
 ## Methods
 
 | Method | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| `insertStates` | `userId, items` | `Set<string>` | Batch insert pickup states and return only newly inserted keys; does not grant rewards |
-| `getCollectedKeys` | `userId, levelId, periodKeys` | `Set<string>` | Read collected states for one period key or an array of keys; an empty array returns an empty set |
-| `isCollected` | `userId, levelId, key, periodKey` | `boolean` | Whether the pickup was collected in that period |
-| `getEmitterStats` | `userId, levelId, periodKeys` | `Map` | Collected amount and largest chunk sequence for each emitter; takes an array of period keys |
-| `deletePeriodsNotIn` | `userId, keepPeriodKeys` | Nothing | Delete the user's states outside the keep list; an empty array or a non-array attempts to delete all pickup states for that user |
+| `insertStates` | `userId, items` | `Set<string>` | Insert states in bulk and return only the keys newly inserted; grants no rewards; empty `items` returns an empty set |
+| `getCollectedKeys` | `userId, levelId, periodKeys` | `Set<string>` | Collected keys in the given periods; `periodKeys` accepts one key or an array; empty array returns an empty set |
+| `getEmitterStats` | `userId, levelId, periodKeys` | `Map` | Stats for emitter rows (`pickup_key` starting with `emitter:`); array only; empty / non-array returns an empty `Map` |
 
-## Data formats
+## Data format
 
-- Each item passed to `insertStates` has `{ levelId, key, periodKey, currencyKey, amount }`. The returned set uses keys in the form `levelId|key|periodKey`.
-- The `getCollectedKeys` set uses `periodKey|pickupKey`.
-- `getEmitterStats` maps `periodKey|emitterName|eventName` to `{ collected, lastChunkSeq }`, the sum of `amount` and the largest chunk sequence. An empty array or a non-array returns an empty `Map`.
-- The server stores shared global pickup states at `levelId = 0`. The repository uses the supplied period keys; it does not calculate day boundaries.
-- `deletePeriodsNotIn` does not propagate deletion errors. No return value does not imply that the deletion succeeded.
+- `insertStates` items are `{ levelId, key, periodKey, currencyKey, amount }`; `levelId` becomes a number (default 0); `key` is stored as `pickup_key`; an existing `(user, level, key, period)` is skipped; unique-constraint races are ignored. Returned set keys are `levelId|key|periodKey`.
+- `getCollectedKeys` set elements are `periodKey|pickupKey`.
+- `getEmitterStats` keys are `periodKey|emitterName|eventName`, values `{ collected, lastChunkSeq }`: `collected` is the sum of `amount`; `lastChunkSeq` is the largest integer in the 4th segment of `emitter:<emitterName>:<eventName>:<seq>:...` (`-1` when none); only keys with at least 5 segments count.
+- Built-in logic uses `levelId = 0` for shared global pickups. The repository uses the given period keys and never computes day boundaries.
+- Full `pickup_states` columns: `id, user_id, level_id, pickup_key, period_key, currency_key, amount, collected_at`.
+- `isCollected` and `deletePeriodsNotIn` from older docs were removed.
+
+## Example
+
+```js
+const pickup = api.db.pickupStateRepository;
+const inserted = await pickup.insertStates(userId, [
+  { levelId: 0, key: 'candle_1', periodKey: '2026-12-28', currencyKey: 'candles', amount: 1 },
+]);
+const keys = await pickup.getCollectedKeys(userId, 0, ['2026-12-28']);
+if (!keys.has('2026-12-28|candle_1')) { /* not collected */ }
+```

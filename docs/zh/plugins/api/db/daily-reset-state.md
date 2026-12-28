@@ -2,7 +2,7 @@
 
 [插件](../../README.md) › [API](../README.md) › [数据库](README.md)
 
-每日重置任务的完成记录。通过 `api.db.dailyResetStateRepository` 访问。
+每日重置任务的完成记录。通过 `api.db.dailyResetStateRepository` 访问。数据在 `daily_reset_state` 表：每个任务名一行，保存最后完成的日键。
 
 ## 方法
 

@@ -31,4 +31,17 @@ await api.database.transaction(async (tx) => {
 - `get()` returns one row or `null`; `all()` returns an array; `run()` returns `{ changes, lastInsertRowid }`.
 - Use `?` placeholders instead of string concatenation. BigInt and unsafe integers are passed as decimal strings.
 - `db()`, `prepare()`, and `exec()` reuse the ambient transaction instead of opening another connection. Use `transaction()` when you need rollback.
-- This is an escape hatch around the repositories; keep your schema changes compatible.
+- `exec(sql)` splits by `;` and runs each statement, **ignoring individual failures**; use `prepare(...).run()` when you need to see errors.
+- This is an escape hatch around the repositories; keep your schema changes compatible. Prefer `api.db` repositories for regular reads and writes so transactions, time fields and ID normalization stay consistent.
+
+## Example: reading several tables
+
+```js
+const repo = api.db.currencyRepository;
+await api.database.transaction(async (tx) => {
+  const row = await tx.prepare('SELECT user_id, candles FROM currency WHERE user_id = ?').get(userId);
+  const ok = await tx.prepare('UPDATE currency SET candles = candles - ? WHERE user_id = ? AND candles >= ?').run(5, userId, 5);
+  if (!(ok.changes > 0)) throw new Error('insufficient candles');
+  await repo.addCurrency(userId, 'hearts', 1); // repositories reuse the current transaction
+});
+```

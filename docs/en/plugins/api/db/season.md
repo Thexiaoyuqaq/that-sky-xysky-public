@@ -8,6 +8,6 @@ Season progress. Access with `api.db.seasonRepository`.
 
 | Method | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| `completeSeasonProgress` | `userId, seasonId` | Nothing | Mark the matching `season_progress` row as complete and update `updated_at`, without creating a new row |
+| `completeSeasonProgress` | `userId, seasonId` | Nothing | Mark the matching `season_progress` row completed (`completed = 1`) and update `updated_at`; never inserts |
 
-This method updates progress only. It does not grant a season pass, convert seasonal candles or write the `season_finish_<id>` unlock. See [Season configuration](../../../content.md#season-configuration) for the built-in settlement flow.
+This only updates season progress: it does not grant the season pass, convert season candles, or write the `season_finish_<id>` unlock. See [Season config](../../../content.md#season-config) for the built-in season settlement flow.
