@@ -22,7 +22,7 @@ api.ws.broadcast({ type: 'notice', text: 'server restart' });
 ## sendChat
 
 ```js
-api.ws.sendChat(senderId, {
+await api.ws.sendChat(senderId, {
   msg: 'hello',
   lvl: 'Level',
   ch: 'general',
@@ -56,7 +56,9 @@ api.ws.sendChat(senderId, {
 }
 ```
 
-返回值：指定 `toUserId` 时返回是否发送成功；广播时只要发给了至少一个在线玩家就返回 `true`。
+返回值（`Promise<boolean>`）：指定 `toUserId` 时返回是否发送成功（被屏蔽时为 `false`）；广播时只要成功发给了至少一个在线玩家就返回 `true`。
+
+与 `/account/chat/send` 一样会检查好友关系：发送者与该玩家之间任一方向存在 `blocked` / `soft_deleted` / `mute` 时不投递；`toUserId` 也被同样过滤。
 
 注意：`sendChat` 直接发 WebSocket 消息，不经过 `POST /account/chat/send`，所以不会再触发 `onPlayerChat` 插件。
 

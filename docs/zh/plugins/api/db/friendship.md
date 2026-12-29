@@ -39,9 +39,9 @@
 | 方法 | 参数 | 返回 | 说明 |
 | --- | --- | --- | --- |
 | `getFriends` | `userId` | 数组 | 我方向全部好友行（含已删除、已拉黑），带反向状态与用户名；按 `created_at, friend_id` 升序、按 `friend_id` 去重 |
-| `getFriendsByIds` | `userId, playerIds` | 数组 | 同 `getFriends`，只取给定 ID；`playerIds` 为空时返回 `[]` |
-| `getFriendStatuesData` | `userId, maxFriends` | 数组 | 雕像用：只保留我方向 `blocked = 0 且 soft_deleted = 0`，默认上限 150（最大 150），不查外观；保留对方拉黑我的记录（`they_blocked` 可见） |
-| `getFriendStatueRow` | `userId, friendId` | 行或 `null` | 单个好友的关系行，带反向状态；不按拉黑/软删除过滤 |
+| `getFriendsByIds` | `userId, playerIds` | 数组 | 只取给定 ID，任一方向软删除都排除；拉黑的关系仍可返回，通过 `blocked` / `they_blocked` 区分方向；`playerIds` 为空时返回 `[]` |
+| `getFriendStatuesData` | `userId, maxFriends` | 数组 | 雕像用：只保留我方向 `blocked = 0 且 soft_deleted = 0`（拉黑或我软删除的好友都不返回）；对方删除/拉黑我的记录仍返回（`they_*` 可见）；默认上限 150（最大 150），不查外观 |
+| `getFriendStatueRow` | `userId, friendId` | 行或 `null` | 单个好友的关系行，带反向状态；我拉黑或软删除时返回 `null`，对方拉黑或软删除时仍可查询 |
 | `getFriendship` | `userId, friendId` | 行或 `null` | 我方向的原始整行，`abilities` / `hints` 已解析为数组 |
 | `getReverseFriendship` | `userId, friendId` | 行或 `null` | 对方方向的行，等价于 `getFriendship(friendId, userId)` |
 | `getFriendshipWithUsername` | `userId, friendId` | 行或 `null` | 我方向未软删除的行，附带 `username`（关联 `user_id` 对应的 `users` 行） |
@@ -62,7 +62,8 @@
 | `hasMutualFriendship` | `userId1, userId2` | `boolean` | 双向行是否存在，不看拉黑和删除 |
 | `isOnline` | `userId` | `boolean` | `player_status.is_online = 1` 且 `last_seen` 在 5 分钟内 |
 | `getMutualActiveFriendIdsAmong` | `userId, playerIds` | `Set` | 在给定 ID 里筛出双向都未删除、未拉黑的好友（返回原始大小写的字符串 Set） |
-| `getChatSuppressedRelationIds` | `userId, candidateIds` | `Set` | 在候选 ID 中筛出与 `userId` 不能互看聊天的对象：任一方向 `blocked / soft_deleted / mute` 为 1 即命中；不含 `userId` 自身 |
+| `getChatSuppressedRelationIds` | `userId, candidateIds` | `Set` | 在候选 ID 中筛出与 `userId` 不能互看聊天的对象：任一方向 `blocked / soft_deleted / mute` 为 1 即命中；不含 `userId` 自身；返回值为去掉 `:hash` 后缀的小写 ID |
+| `isChatSuppressed` | `userId, otherId` | `boolean` | 单人版：`userId` 与 `otherId` 之间是否存在任一方向的拉黑 / 软删除 / 禁聊 |
 | `checkAbilityUnlock` | `userId, friendId, ability` | `boolean` | 我在这个好友上是否拥有某能力；`ability` 需与存储的数字类型一致（传数字） |
 | `getAbilities` | `userId, friendId` | 数组 | 我方向已解锁能力 ID 数组，缺行或解析失败返回 `[]` |
 | `getHints` | `userId, friendId` | 数组 | 我方向待确认的能力红点 ID 数组（与已解锁能力不是一回事） |

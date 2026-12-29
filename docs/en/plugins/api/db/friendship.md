@@ -39,9 +39,9 @@ Queries with reverse state (`getFriends`, `getFriendsByIds`, `getFriendStatuesDa
 | Method | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | `getFriends` | `userId` | Array | All rows in my direction (including deleted and blocked) with reverse state and username; ordered by `created_at, friend_id`, deduplicated by `friend_id` |
-| `getFriendsByIds` | `userId, playerIds` | Array | Same as `getFriends` limited to the given IDs; `[]` when empty |
-| `getFriendStatuesData` | `userId, maxFriends` | Array | For statues: only my rows with `blocked = 0 AND soft_deleted = 0`; default limit 150 (max 150); no outfit lookup; keeps friends who blocked me (`they_blocked` visible) |
-| `getFriendStatueRow` | `userId, friendId` | Row or `null` | One friend row with reverse state; no block / soft-delete filtering |
+| `getFriendsByIds` | `userId, playerIds` | Array | Limited to the given IDs; excludes soft-deleted friendships in either direction. Blocked rows can still be returned, with direction shown by `blocked` / `they_blocked`; `[]` when empty |
+| `getFriendStatuesData` | `userId, maxFriends` | Array | For statues: only my rows with `blocked = 0 AND soft_deleted = 0` (blocked or self-deleted friends are omitted); friends who deleted / blocked me are still returned (`they_*` visible); default limit 150 (max 150); no outfit lookup |
+| `getFriendStatueRow` | `userId, friendId` | Row or `null` | One friend row with reverse state. Returns `null` for my own block or soft delete; their block or soft delete does not hide the row |
 | `getFriendship` | `userId, friendId` | Row or `null` | Raw row in my direction; `abilities` / `hints` parsed to arrays |
 | `getReverseFriendship` | `userId, friendId` | Row or `null` | The other side's row, i.e. `getFriendship(friendId, userId)` |
 | `getFriendshipWithUsername` | `userId, friendId` | Row or `null` | My non-soft-deleted row plus `username` (joined `users` row of `user_id`) |
@@ -62,7 +62,8 @@ Older docs listed `getFriendCount`, `getActiveFriendCount`, `getOnlineFriends`, 
 | `hasMutualFriendship` | `userId1, userId2` | `boolean` | Whether both rows exist, regardless of block or delete |
 | `isOnline` | `userId` | `boolean` | `player_status.is_online = 1` and `last_seen` within 5 minutes |
 | `getMutualActiveFriendIdsAmong` | `userId, playerIds` | `Set` | Among the given IDs, friends active and unblocked in both directions (original-case strings) |
-| `getChatSuppressedRelationIds` | `userId, candidateIds` | `Set` | Among the candidates, users who cannot see each other's chat with `userId`: any `blocked / soft_deleted / mute` in either direction; excludes `userId` itself |
+| `getChatSuppressedRelationIds` | `userId, candidateIds` | `Set` | Among the candidates, users who cannot see each other's chat with `userId`: any `blocked / soft_deleted / mute` in either direction; excludes `userId` itself; returned IDs are lowercased without the `:hash` suffix |
+| `isChatSuppressed` | `userId, otherId` | `boolean` | Single-pair version: whether either direction has block / soft-delete / mute between the two users |
 | `checkAbilityUnlock` | `userId, friendId, ability` | `boolean` | Whether I have the ability on this friend; `ability` must match the stored number type (pass a number) |
 | `getAbilities` | `userId, friendId` | Array | My unlocked ability ID array; `[]` when missing or unparsable |
 | `getHints` | `userId, friendId` | Array | My unacknowledged ability hint ID array (distinct from unlocked abilities) |

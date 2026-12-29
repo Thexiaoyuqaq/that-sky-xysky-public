@@ -2,7 +2,7 @@
 
 [插件文档](../../README.md) › [API](../README.md) › 数据库仓库
 
-`api.db` 是 Repository 集合。本页索引列出了 **42 个仓库、350 个方法**。每个仓库都是单例，公开方法都是 `async`，返回 Promise（以 `_` 开头的是内部方法，不在此列出）。
+`api.db` 是 Repository 集合。本页索引列出了 **42 个仓库、353 个方法**。每个仓库都是单例，公开方法都是 `async`，返回 Promise（以 `_` 开头的是内部方法，不在此列出）。
 
 所有方法都在 `src/modules/database/repositories/*.js` 中实现，每个仓库文档的「方法」表列出的就是该仓库的全部公开方法。
 
@@ -123,8 +123,8 @@ await api.database.transaction(async () => {
 
 | 仓库 | 用途 | 方法数 | 文档 |
 | --- | --- | --- | --- |
-| `friendshipRepository` | 好友、能力、红点、双向拉黑/删除状态 | 35 | [friendship.md](friendship.md) |
-| `friendConstellationRepository` | 好友星座页（星盘） | 7 | [friend-constellation.md](friend-constellation.md) |
+| `friendshipRepository` | 好友、能力、红点、双向拉黑/删除状态 | 36 | [friendship.md](friendship.md) |
+| `friendConstellationRepository` | 好友星座页（星盘） | 9 | [friend-constellation.md](friend-constellation.md) |
 | `followerRepository` | 关注关系 | 9 | [follower.md](follower.md) |
 | `chatRepository` | 聊天记录、聊天违规 | 3 | [chat.md](chat.md) |
 | `messageRepository` | 站内消息 | 18 | [message.md](message.md) |

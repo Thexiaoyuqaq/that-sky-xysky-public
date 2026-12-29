@@ -2,7 +2,7 @@
 
 [Plugins](../../README.md) › [API](../README.md) › Database repositories
 
-`api.db` is the repository collection. This index lists **42 repositories and 350 methods**. Every repository is a singleton, and every public method is `async` and returns a Promise (methods starting with `_` are internal and not listed).
+`api.db` is the repository collection. This index lists **42 repositories and 353 methods**. Every repository is a singleton, and every public method is `async` and returns a Promise (methods starting with `_` are internal and not listed).
 
 All methods live in `src/modules/database/repositories/*.js`; the "Methods" table in each repository page lists every public method of that repository.
 
@@ -123,8 +123,8 @@ await api.database.transaction(async () => {
 
 | Repository | Purpose | Methods | Doc |
 | --- | --- | --- | --- |
-| `friendshipRepository` | Friends, abilities, hints, block / delete state in both directions | 35 | [friendship.md](friendship.md) |
-| `friendConstellationRepository` | Friend constellation pages (star chart) | 7 | [friend-constellation.md](friend-constellation.md) |
+| `friendshipRepository` | Friends, abilities, hints, block / delete state in both directions | 36 | [friendship.md](friendship.md) |
+| `friendConstellationRepository` | Friend constellation pages (star chart) | 9 | [friend-constellation.md](friend-constellation.md) |
 | `followerRepository` | Follow relationships | 9 | [follower.md](follower.md) |
 | `chatRepository` | Chat messages and violations | 3 | [chat.md](chat.md) |
 | `messageRepository` | In-game mail | 18 | [message.md](message.md) |

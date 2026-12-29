@@ -11,12 +11,14 @@
 | 方法 | 参数 | 返回 | 说明 |
 | --- | --- | --- | --- |
 | `getFriendConstellationPage` | `userId` | 行或 `null` | 返回 `{ pages, updated_at }`；优先取 `pages` 非空的行，否则取最新一行 |
-| `getConstellationFriendIds` | `userId` | 数组 | 返回星盘 / 雕像可展示的好友 ID：排除「我拉黑」「我删除」和「对方删除」，保留「对方拉黑」 |
-| `getConstellationFriendIdsAmong` | `userId, playerIds` | `Set` | 在给定 ID 里筛出可展示的好友（结果转小写） |
-| `getMutualConstellationFriendIds` | `userId, friendIds` | `Set` | 双方仍为有效双向好友且都在各自星座页里出现的好友 ID |
-| `replaceFriendConstellationPages` | `userId, pages` | 归一化后的页数组 | 用传入数组替换全部页，并写回数据库 |
-| `addFriendToConstellation` | `userId, friendId, options = {}` | `{ pages, added, page_index, node_index }` | 把好友放进第一个空节点；好友不存在、已拉黑或已删除时不添加 |
-| `reconcileFriendConstellationPages` | `userId, options = {}` | 归一化后的页数组 | 清理不再可展示的好友并修复损坏节点，不自动补位 |
+| `getConstellationFriendIds` | `userId` | 数组 | 星盘可展示的好友 ID：只排除「我拉黑」和「我软删除」，保留「对方删除」和「对方拉黑」 |
+| `getConstellationFriendIdsAmong` | `userId, playerIds` | `Set` | 在给定 ID 里筛出星盘可展示的好友（排除「我拉黑」「我软删除」，结果转小写） |
+| `getConstellationStorableFriendIdsAmong` | `userId, playerIds` | `Set` | 在给定 ID 里筛出仍可写入星盘页的好友（只要求好友关系行存在；拉黑/软删除仍保留位置，结果转小写） |
+| `filterConstellationPagesForDisplay` | `pages, displayableIds` | 页数组 | 把星盘页按可展示 ID 过滤后输出给客户端（不写库）；拉黑 / 我删除的不显示 |
+| `getMutualConstellationFriendIds` | `userId, friendIds` | `Set` | 双方仍为有效双向好友（均未删除、未拉黑）且都在各自星座页里出现的好友 ID |
+| `replaceFriendConstellationPages` | `userId, pages, { preserveHidden = false } = {}` | 归一化后的存储页数组 | 替换并保存布局；`preserveHidden: true` 时保留已存储的拉黑／软删除星位。原位置被占用时改放空位，满盘时没有空位的条目不会保存 |
+| `addFriendToConstellation` | `userId, friendId, options = {}` | `{ pages, added, page_index, node_index }` | 把好友放进第一个空节点；好友不存在或已被我拉黑时不添加（已删除的好友允许放回） |
+| `reconcileFriendConstellationPages` | `userId, options = {}` | 归一化后的页数组 | 只清理已不存在好友关系行的条目并修复损坏节点；拉黑/软删除的好友保留原节点，不自动补位 |
 
 ## 数据结构
 
@@ -39,10 +41,13 @@
 
 ## 各方法行为
 
-- `getConstellationFriendIds`：查询自己方向 `blocked = 0 且 soft_deleted = 0`，且反向行 `soft_deleted = 0`（不存在反向行也算通过）；按 `created_at, friend_id` 升序去重返回。
+- `getConstellationFriendIds`：查询自己方向 `blocked = 0 且 soft_deleted = 0` 的行；按 `created_at, friend_id` 升序去重返回。
+- `getConstellationStorableFriendIdsAmong` 只检查关系行是否存在。`update_friend_constellation_pages` 用它校验提交的 ID，并在保存时启用 `preserveHidden`，保留客户端未提交的隐藏星位。
+- `filterConstellationPagesForDisplay`：按传入的可展示 ID 集合过滤每页的 `friends`，空页输出为 `{}`，不修改数据库；`get_friend_statues` 用它输出 `constellation_friend_pages`。
 - `getMutualConstellationFriendIds`：先筛出双向都未删除、未拉黑的好友，再要求自己星座页里有对方、对方星座页里有自己。
-- `addFriendToConstellation`：要求 `friendships` 中存在 `userId → friendId` 且未拉黑、未删除；好友已在任一页时返回 `added: false`；没有空前返回 `added: false`；以上失败情况 `page_index` / `node_index` 为 `null`。
-- `reconcileFriendConstellationPages`：移除所有不在 `getConstellationFriendIds` 里的条目；对被移出的有效好友（原数据里本来在页上、且仍可展示的）尝试重新找空位放回，空位不足时丢弃；没有记录时只返回归一化后的空页数组，不写库；有变化时才保存。
+- `addFriendToConstellation`：要求 `friendships` 中存在 `userId → friendId` 且未被拉黑（`soft_deleted` 不影响）；好友已在任一页时返回 `added: false`；没有空位时返回 `added: false`；以上失败情况 `page_index` / `node_index` 为 `null`。
+- `reconcileFriendConstellationPages`：只移除已不存在好友关系行的条目；被拉黑或我软删除的好友保留在原节点（输出时由 `filterConstellationPagesForDisplay` 过滤），取消拉黑或恢复后自动回到原节点；没有记录时只返回归一化后的空页数组，不写库；有变化时才保存。
+- 官服行为：拉黑或软删除好友时，`get_friend_statues` 的 `set_friend_statues` 和 `constellation_friend_pages` 都不再包含该好友；取消拉黑或恢复后回到原星座节点；`set_friend_statues` 先按星座页节点顺序排列，未上星盘的好友排在后面。
 - 新增好友进星座页的入口是 `friendshipRepository.createFriendshipBidirectional`（原为纯软删除时）和 `friendshipRepository.restoreFriendBidirectional`，它们会调用 `addFriendToConstellation`，因此会写第一页第一个空节点。
 
 ## 示例

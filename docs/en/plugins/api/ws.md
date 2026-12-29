@@ -22,7 +22,7 @@ api.ws.broadcast({ type: 'notice', text: 'server restart' });
 ## sendChat
 
 ```js
-api.ws.sendChat(senderId, {
+await api.ws.sendChat(senderId, {
   msg: 'hello',
   lvl: 'Level',
   ch: 'general',
@@ -56,7 +56,9 @@ A chat signature (`sig`) is generated automatically. The payload looks like this
 }
 ```
 
-Return value: with `toUserId`, whether the send succeeded; when broadcasting, `true` if at least one online player received it.
+Return value (`Promise<boolean>`): with `toUserId`, whether the send succeeded (`false` when suppressed); when broadcasting, `true` if at least one online player received it.
+
+Like `/account/chat/send`, it checks the friendship: when either direction has `blocked` / `soft_deleted` / `mute`, the message is not delivered; `toUserId` is filtered the same way.
 
 Note: `sendChat` sends the WebSocket message directly and does not go through `POST /account/chat/send`, so `onPlayerChat` plugins are not triggered.
 

@@ -11,12 +11,14 @@ Pages live in `friend_constellation_pages`: one row per user, `pages` holds a JS
 | Method | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | `getFriendConstellationPage` | `userId` | Row or `null` | Returns `{ pages, updated_at }`; prefers a row with non-empty `pages`, otherwise the newest row |
-| `getConstellationFriendIds` | `userId` | Array | Friend IDs displayable in the constellation / statues: excludes "blocked by me", "deleted by me" and "deleted by them"; keeps "blocked by them" |
-| `getConstellationFriendIdsAmong` | `userId, playerIds` | `Set` | Filter the given IDs to displayable friends (lowercased) |
-| `getMutualConstellationFriendIds` | `userId, friendIds` | `Set` | Friends with an active mutual relationship that appear on both constellation pages |
-| `replaceFriendConstellationPages` | `userId, pages` | Normalized pages array | Replace all pages and save |
-| `addFriendToConstellation` | `userId, friendId, options = {}` | `{ pages, added, page_index, node_index }` | Place the friend in the first free node; refuses when not a friend, blocked or soft-deleted |
-| `reconcileFriendConstellationPages` | `userId, options = {}` | Normalized pages array | Remove no-longer-displayable friends and repair broken nodes; never auto-fills |
+| `getConstellationFriendIds` | `userId` | Array | Friend IDs displayable on the star chart: excludes only "blocked by me" and "deleted by me"; keeps "deleted by them" and "blocked by them" |
+| `getConstellationFriendIdsAmong` | `userId, playerIds` | `Set` | Filter the given IDs to displayable friends (excludes "blocked by me" and "deleted by me"; lowercased) |
+| `getConstellationStorableFriendIdsAmong` | `userId, playerIds` | `Set` | Filter the given IDs to friends that may still be stored on a constellation page (only requires the friendship row to exist; blocked / soft-deleted keep their slot; lowercased) |
+| `filterConstellationPagesForDisplay` | `pages, displayableIds` | Pages array | Filter constellation pages to the displayable IDs for the client response (no DB write); blocked / self-deleted entries are hidden |
+| `getMutualConstellationFriendIds` | `userId, friendIds` | `Set` | Friends with an active mutual relationship (neither deleted nor blocked) that appear on both constellation pages |
+| `replaceFriendConstellationPages` | `userId, pages, { preserveHidden = false } = {}` | Normalized stored pages | Replace and save the layout. With `preserveHidden: true`, keep existing slots hidden by your blocks or soft deletes; move displaced entries to free slots when available |
+| `addFriendToConstellation` | `userId, friendId, options = {}` | `{ pages, added, page_index, node_index }` | Place the friend in the first free node; refuses when not a friend or blocked by me (soft-deleted friends may be placed back) |
+| `reconcileFriendConstellationPages` | `userId, options = {}` | Normalized pages array | Remove only entries whose friendship row no longer exists and repair broken nodes; blocked / soft-deleted friends keep their node; never auto-fills |
 
 ## Data shape
 
@@ -37,10 +39,13 @@ Pages live in `friend_constellation_pages`: one row per user, `pages` holds a JS
 
 ## Behaviour
 
-- `getConstellationFriendIds`: own row `blocked = 0 AND soft_deleted = 0` and reverse row `soft_deleted = 0` (a missing reverse row passes); deduplicated, ordered by `created_at, friend_id`.
+- `getConstellationFriendIds`: own rows with `blocked = 0 AND soft_deleted = 0`; deduplicated, ordered by `created_at, friend_id`.
+- `getConstellationStorableFriendIdsAmong` only checks that the friendship row exists. `update_friend_constellation_pages` uses it to validate submitted IDs and enables `preserveHidden` when saving slots omitted by the client.
+- `filterConstellationPagesForDisplay`: filters each page's `friends` to the given displayable ID set; empty pages become `{}`; never writes to the database. `get_friend_statues` uses it for `constellation_friend_pages`.
 - `getMutualConstellationFriendIds`: first requires both sides to be unblocked and not soft-deleted, then requires each side to list the other on its own constellation page.
-- `addFriendToConstellation`: requires a `userId → friendId` row that is neither blocked nor soft-deleted; returns `added: false` when already listed or no free slot (with `page_index` / `node_index` = `null`).
-- `reconcileFriendConstellationPages`: removes entries not in `getConstellationFriendIds`; valid friends that were displaced are re-placed in free slots (dropped when out of slots); without a stored row it returns normalized empty pages without writing; saves only when something changed.
+- `addFriendToConstellation`: requires a `userId → friendId` row that is not blocked (`soft_deleted` is ignored); returns `added: false` when already listed or no free slot (with `page_index` / `node_index` = `null`).
+- `reconcileFriendConstellationPages`: removes only entries whose friendship row no longer exists; blocked / self-deleted friends keep their node (hidden at output time by `filterConstellationPagesForDisplay`) and return to the same node after unblock / restore; without a stored row it returns normalized empty pages without writing; saves only when something changed.
+- Official behavior: blocking or soft-deleting a friend removes them from both `set_friend_statues` and `constellation_friend_pages`; unblocking / restoring returns them to their original node; `set_friend_statues` lists constellation-page friends first in page/node order, then friends not on the star chart.
 - New friends are added to the constellation page by `friendshipRepository.createFriendshipBidirectional` (when the row was only soft-deleted) and `friendshipRepository.restoreFriendBidirectional`, both of which call `addFriendToConstellation` and therefore use the first free node of page one.
 
 ## Example
